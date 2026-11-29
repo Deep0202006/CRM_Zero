@@ -314,7 +314,7 @@ export default function ManagerKpiPage() {
               <p className="kpi-reference__copy">Per-employee values beside the team reference. Descriptive context, not a score or ranking.</p>
             </div>
             <Button variant="outline" size="sm" aria-expanded={showComparison} onClick={() => setShowComparison((value) => !value)}>
-              {showComparison ? "Hide reference" : "Show reference"}
+              {showComparison ? "Hide employee reference" : "Show employee reference"}
             </Button>
           </div>
           {showComparison && report && <TeamKpiIntelligence rows={report.rows} comparison comparisonAvailable={!warning && !error && visibleReportMatchesDate} />}
