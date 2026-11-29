@@ -32,8 +32,8 @@ function DonutCenter({ value, label }: { value: number; label: string }) {
   return (
     <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
       <div className="max-w-28">
-        <NumberTicker value={value} className="block text-[32px] font-semibold tracking-[-0.05em] text-[var(--text-primary)]" />
-        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">{label}</span>
+        <NumberTicker value={value} className="block text-[34px] font-bold tracking-[-0.055em] text-[var(--text-primary)]" />
+        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.09em] text-[var(--text-muted)]">{label}</span>
       </div>
     </div>
   );

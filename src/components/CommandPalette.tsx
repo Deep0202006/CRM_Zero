@@ -110,7 +110,7 @@ export function CommandPalette({ items, open, onOpenChange }: CommandPaletteProp
 
   return (
     <div
-      className="fixed inset-0 z-[var(--z-command)] flex items-start justify-center bg-[var(--surface-overlay)] px-4 pt-[10dvh] backdrop-blur-[8px]"
+      className="fixed inset-0 z-[var(--z-command)] flex items-start justify-center bg-[var(--surface-overlay)] px-4 pt-[10dvh]"
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && onOpenChange(false)}
     >
@@ -119,10 +119,10 @@ export function CommandPalette({ items, open, onOpenChange }: CommandPaletteProp
         role="dialog"
         aria-modal="true"
         aria-label="Search ZeroData CRM"
-        className="w-full max-w-[680px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-elevated)] shadow-[var(--shadow-dialog)] animate-[zd-dialog-in_var(--motion-overlay)_var(--ease-enter)_both]"
+        className="w-full max-w-[660px] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-default)] bg-[var(--surface-elevated)] shadow-[var(--shadow-dialog)] animate-[zd-dialog-in_var(--motion-overlay)_var(--ease-enter)_both]"
       >
-        <div className="flex h-14 items-center gap-3 border-b border-[var(--border-subtle)] px-4">
-          <Search size={18} className="shrink-0 text-[var(--brand-600)]" aria-hidden="true" />
+        <div className="flex h-12 items-center gap-2.5 border-b border-[var(--border-subtle)] px-3.5">
+          <Search size={16} className="shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
           <input
             ref={inputRef}
             value={query}
@@ -140,7 +140,7 @@ export function CommandPalette({ items, open, onOpenChange }: CommandPaletteProp
               }
             }}
             placeholder="Search pages, queues, and workspaces…"
-            className="h-full min-w-0 flex-1 bg-transparent text-[15px] font-medium text-[var(--text-primary)] outline-none placeholder:text-[var(--text-disabled)]"
+            className="h-full min-w-0 flex-1 bg-transparent text-[14px] font-medium text-[var(--text-primary)] outline-none placeholder:text-[var(--text-disabled)]"
             role="combobox"
             aria-label="Search commands"
             aria-expanded="true"
@@ -151,20 +151,20 @@ export function CommandPalette({ items, open, onOpenChange }: CommandPaletteProp
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             aria-label="Close search"
           >
-            <X size={17} />
+            <X size={16} />
           </button>
         </div>
 
-        <div className="max-h-[min(58dvh,520px)] overflow-y-auto p-2">
+        <div className="max-h-[min(58dvh,520px)] overflow-y-auto p-1.5">
           {filtered.length === 0 ? (
-            <div className="px-5 py-14 text-center">
-              <div className="mx-auto grid h-11 w-11 place-items-center rounded-[var(--radius-lg)] bg-[var(--surface-secondary)] text-[var(--text-muted)]">
-                <Search size={20} />
+            <div className="px-5 py-12 text-center">
+              <div className="mx-auto grid h-10 w-10 place-items-center rounded-full border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-muted)]">
+                <Search size={18} />
               </div>
-              <p className="mt-4 text-[14px] font-semibold text-[var(--text-primary)]">No matching workspace</p>
+              <p className="mt-3 text-[14px] font-medium text-[var(--text-primary)]">No matching workspace</p>
               <p className="mt-1 text-[12px] text-[var(--text-muted)]">Try a page name such as “pipeline”, “support”, or “attendance”.</p>
             </div>
           ) : (
@@ -178,29 +178,29 @@ export function CommandPalette({ items, open, onOpenChange }: CommandPaletteProp
                   aria-selected={index === activeIndex}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => choose(item)}
-                  className={`flex w-full items-center gap-3 rounded-[var(--radius-md)] px-3 py-3 text-left transition-colors ${
-                    index === activeIndex ? "bg-[var(--brand-50)]" : "hover:bg-[var(--surface-hover)]"
+                  className={`flex w-full items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 py-2.5 text-left transition-colors ${
+                    index === activeIndex ? "bg-[var(--surface-selected)]" : "hover:bg-[var(--surface-hover)]"
                   }`}
                 >
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] ${index === activeIndex ? "bg-[var(--brand-100)] text-[var(--brand-700)]" : "bg-[var(--surface-secondary)] text-[var(--text-muted)]"}`}>
-                    {item.icon || <Command size={16} />}
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] ${index === activeIndex ? "text-[var(--signal)]" : "text-[var(--text-muted)]"}`}>
+                    {item.icon || <Command size={15} />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-[var(--text-primary)]">{item.label}</span>
+                    <span className="block truncate text-[13px] font-medium text-[var(--text-primary)]">{item.label}</span>
                     {item.description && <span className="mt-0.5 block truncate text-[11px] text-[var(--text-muted)]">{item.description}</span>}
                   </span>
-                  <span className="hidden text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-disabled)] sm:block">{item.group}</span>
-                  <ArrowRight size={15} className="shrink-0 text-[var(--text-disabled)]" />
+                  <span className="hidden text-[9.5px] font-medium uppercase tracking-[0.06em] text-[var(--text-disabled)] sm:block">{item.group}</span>
+                  <ArrowRight size={14} className="shrink-0 text-[var(--text-disabled)]" />
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-4 py-2.5 text-[10px] font-medium text-[var(--text-muted)]">
-          <span className="flex items-center gap-2"><kbd className="rounded border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5">↑↓</kbd> Navigate</span>
-          <span className="flex items-center gap-2"><kbd className="rounded border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5">Enter</kbd> Open</span>
-          <span className="flex items-center gap-2"><kbd className="rounded border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5">Esc</kbd> Close</span>
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-3.5 py-2 text-[10.5px] font-medium text-[var(--text-muted)]">
+          <span className="flex items-center gap-1.5"><kbd className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5">↑↓</kbd> Navigate</span>
+          <span className="flex items-center gap-1.5"><kbd className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5">Enter</kbd> Open</span>
+          <span className="flex items-center gap-1.5"><kbd className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5">Esc</kbd> Close</span>
         </div>
       </div>
     </div>

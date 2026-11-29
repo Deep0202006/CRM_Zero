@@ -12,7 +12,7 @@ import {
 } from "@/lib/taskEngine";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { claimSyncQueueOwnership, db, processSyncQueue, transactionalMutation, type LocalAllocatedTarget } from "@/lib/db";
-import { CheckCircle2, AlertCircle, MapPin, RefreshCw } from "lucide-react";
+import { AlertCircle, MapPin, RefreshCw } from "lucide-react";
 import { ContextRail } from "@/components/workspace/ContextRail";
 import { WorkAgenda, type AgendaView } from "@/components/workspace/WorkAgenda";
 import { Button } from "@/components/ui/Button";
@@ -30,7 +30,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { AnalyticsSkeleton } from "@/components/analytics/AnalyticsPanel";
 import { MetricCard } from "@/components/ui/MetricCard";
 
-const metricCardClass = "min-w-0 [&]:min-h-0 [&]:p-3 [&]:gap-1 [&_[data-slot=card-footer]]:mt-1 [&_[data-slot=card-footer]]:text-[10px] [&_[data-slot=card-footer]]:leading-3";
+const metricCardClass = "min-w-0 [&]:min-h-0 [&]:p-4 [&]:gap-1.5 [&_[data-slot=card-footer]]:mt-1 [&_[data-slot=card-footer]]:text-[11px] [&_[data-slot=card-footer]]:leading-4";
 
 const MyDaySummaryCharts = dynamic(() => import("./MyDaySummaryCharts"), { ssr: false, loading: () => <AnalyticsSkeleton label="Loading your work signals" /> });
 
@@ -448,14 +448,14 @@ export default function MyDayPage() {
       {/* Allocated Field Targets */}
       {(allocatedTargets.length > 0 || targetLoadError || targetNotice) && (
         <section className="space-y-3">
-          <h2 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-widest flex items-center gap-1.5">
-            <MapPin size={14} className="text-[var(--brand-500)]" /> Field Targets ({allocatedTargets.length})
+          <h2 className="section-kicker flex items-center gap-1.5">
+            <MapPin size={13} className="text-[var(--text-muted)]" /> Field Targets ({allocatedTargets.length})
           </h2>
           <div className="space-y-2">
             {targetNotice && <p className="rounded-[var(--radius-md)] bg-[var(--status-warning-soft)] p-3 text-xs font-semibold text-[var(--status-warning)]">{targetNotice}</p>}
             {targetLoadError && <div className="rounded-[var(--radius-md)] bg-[var(--status-danger-soft)] p-3 text-xs text-[var(--status-danger)]">{targetLoadError}<button onClick={() => refreshAllocatedTargets()} className="ml-2 font-semibold underline">Retry</button></div>}
             {allocatedTargets.map((target) => (
-              <Card key={target.target_id} className="flex items-start justify-between gap-3 p-4 border-l-4 border-l-[var(--brand-500)]">
+              <Card key={target.target_id} className="flex items-start justify-between gap-3 p-4 border-l-2 border-l-[var(--signal)]">
                 <div className="flex-1 min-w-0">
                   {/* Identity Standard: {Name} (@{Username}) - {Phone} */}
                   <p className="font-semibold text-sm text-[var(--text-primary)] leading-snug">
@@ -484,10 +484,10 @@ export default function MyDayPage() {
                     onClick={() => handleCompleteTarget(target.target_id)}
                     isLoading={markingId === target.target_id}
                   >
-                    Done ✓
+                    Done
                   </Button>
                   {targetErrors[target.target_id] && (
-                    <div className="text-[10px] text-[var(--status-danger)]">
+                    <div className="text-[11px] text-[var(--status-danger)]">
                       <span>{targetErrors[target.target_id]}</span>
                       <button onClick={() => handleCompleteTarget(target.target_id)} className="ml-1 underline">Retry</button>
                     </div>
@@ -501,14 +501,14 @@ export default function MyDayPage() {
 
 
       {paymentFollowUps.length > 0 && (
-        <section className="mb-4 rounded-[var(--radius-lg)] border border-[var(--status-warning)] bg-[var(--status-warning-soft)] p-4 shadow-[var(--shadow-raised)]" aria-labelledby="payment-followups-title">
+        <section className="mb-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] border-l-2 border-l-[var(--status-warning)] bg-[var(--surface-primary)] p-4" aria-labelledby="payment-followups-title">
           <div className="flex items-start gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] bg-[var(--surface-primary)] text-[var(--status-warning)]"><AlertCircle size={17} /></span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center text-[var(--status-warning)]"><AlertCircle size={17} /></span>
             <div className="min-w-0 flex-1">
-              <h2 id="payment-followups-title" className="text-[14px] font-semibold text-[var(--text-primary)]">Payment follow-ups due today</h2>
+              <h2 id="payment-followups-title" className="text-[14px] font-medium text-[var(--text-primary)]">Payment follow-ups due today</h2>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {paymentFollowUps.map((item) => (
-                  <article key={item.visit_id} className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-3 text-[12px] text-[var(--text-secondary)]">
+                  <article key={item.visit_id} className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-3 text-[12.5px] text-[var(--text-secondary)]">
                     <p><span className="font-semibold text-[var(--text-primary)]">Username:</span> {item.username}</p>
                     <p className="mt-1"><span className="font-semibold text-[var(--text-primary)]">Party:</span> {item.party_name}</p>
                     <div className="mt-2 flex flex-wrap gap-2"><Chip variant="warning" size="sm">Due today</Chip><Chip variant="neutral" size="sm">Payment follow-up</Chip></div>

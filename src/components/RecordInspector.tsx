@@ -130,7 +130,7 @@ export function RecordInspector({ record, onClose, primaryAction, secondaryActio
 
   return (
     <div className="fixed inset-0 z-[var(--z-drawer)]" role="presentation">
-      <button type="button" tabIndex={-1} className="absolute inset-0 bg-[var(--surface-overlay)] backdrop-blur-[4px]" onClick={onClose} aria-label="Close record inspector" />
+      <button type="button" tabIndex={-1} className="absolute inset-0 bg-[var(--surface-overlay)]" onClick={onClose} aria-label="Close record inspector" />
       <aside
         ref={panelRef}
         role="dialog"
@@ -142,20 +142,20 @@ export function RecordInspector({ record, onClose, primaryAction, secondaryActio
         <header className="border-b border-[var(--border-subtle)] px-5 pb-4 pt-5">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[13px] bg-[var(--brand-100)] text-[12px] font-bold text-[var(--brand-800)]">{initials}</span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[11px] font-semibold text-[var(--text-primary)]">{initials}</span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 id={titleId} className="truncate text-[17px] font-semibold tracking-[-0.025em] text-[var(--text-primary)]">{record.title}</h2>
                   <Chip variant={record.statusVariant || "brand"} size="sm" dot>{record.status}</Chip>
                 </div>
-                {record.subtitle && <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-[var(--text-muted)]">{record.subtitle}</p>}
+                {record.subtitle && <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-[var(--text-muted)]">{record.subtitle}</p>}
               </div>
             </div>
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-sm)] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               aria-label="Close inspector"
             >
               <X size={18} />
@@ -173,12 +173,12 @@ export function RecordInspector({ record, onClose, primaryAction, secondaryActio
                 aria-controls={item === "overview" ? overviewPanelId : propertiesPanelId}
                 tabIndex={tab === item ? 0 : -1}
                 onClick={() => setTab(item)}
-                className={`relative px-3 py-2.5 text-[12px] font-semibold capitalize transition-colors ${
-                  tab === item ? "text-[var(--brand-700)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className={`relative px-3 py-2.5 text-[12.5px] font-medium capitalize transition-colors ${
+                  tab === item ? "text-[var(--text-primary)]" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {item}
-                {tab === item && <span className="absolute inset-x-2 bottom-[-1px] h-0.5 rounded-full bg-[var(--brand-500)]" />}
+                {tab === item && <span className="absolute inset-x-2 bottom-[-1px] h-[2px] bg-[var(--signal)]" />}
               </button>
             ))}
           </div>
@@ -197,28 +197,28 @@ export function RecordInspector({ record, onClose, primaryAction, secondaryActio
                 <div className="mt-3 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)]">
                   {record.phone && (
                     <a href={`tel:${record.phone}`} className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 transition hover:bg-[var(--surface-hover)]">
-                      <span className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] bg-[var(--status-success-soft)] text-[var(--status-success)]"><Phone size={15} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Phone</span><span className="mt-0.5 block truncate text-[12px] font-semibold text-[var(--text-primary)]">{record.phone}</span></span>
+                      <span className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[var(--text-muted)]"><Phone size={14} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[10.5px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Phone</span><span className="mt-0.5 block truncate text-[12.5px] font-medium text-[var(--text-primary)]">{record.phone}</span></span>
                       <ChevronRight size={15} className="text-[var(--text-disabled)]" />
                     </a>
                   )}
                   {record.email && (
                     <a href={`mailto:${record.email}`} className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 transition hover:bg-[var(--surface-hover)]">
-                      <span className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] bg-[var(--status-info-soft)] text-[var(--status-info)]"><Mail size={15} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Email</span><span className="mt-0.5 block truncate text-[12px] font-semibold text-[var(--text-primary)]">{record.email}</span></span>
+                      <span className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[var(--text-muted)]"><Mail size={14} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[10.5px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Email</span><span className="mt-0.5 block truncate text-[12.5px] font-medium text-[var(--text-primary)]">{record.email}</span></span>
                       <ChevronRight size={15} className="text-[var(--text-disabled)]" />
                     </a>
                   )}
                   {(record.address || record.city) && (
                     <div className="flex items-start gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 last:border-0">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-md)] bg-[var(--status-warning-soft)] text-[var(--status-warning)]"><MapPin size={15} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Location</span><span className="mt-0.5 block text-[12px] leading-5 text-[var(--text-primary)]">{[record.address, record.city].filter(Boolean).join(", ")}</span></span>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[var(--text-muted)]"><MapPin size={14} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[10.5px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Location</span><span className="mt-0.5 block text-[12.5px] leading-5 text-[var(--text-primary)]">{[record.address, record.city].filter(Boolean).join(", ")}</span></span>
                     </div>
                   )}
                   {record.owner && (
                     <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5 last:border-0">
-                      <span className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] bg-[var(--brand-50)] text-[var(--brand-700)]"><User size={15} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Owner</span><span className="mt-0.5 block truncate text-[12px] font-semibold text-[var(--text-primary)]">{record.owner}</span></span>
+                      <span className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[var(--text-muted)]"><User size={14} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[10.5px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Owner</span><span className="mt-0.5 block truncate text-[12.5px] font-medium text-[var(--text-primary)]">{record.owner}</span></span>
                     </div>
                   )}
                 </div>
@@ -228,13 +228,13 @@ export function RecordInspector({ record, onClose, primaryAction, secondaryActio
                 <p className="section-kicker">Record context</p>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-4">
-                    <Building2 size={16} className="text-[var(--brand-600)]" />
-                    <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Record type</p>
+                    <Building2 size={16} className="text-[var(--text-muted)]" />
+                    <p className="mt-3 text-[10.5px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Record type</p>
                     <p className="mt-1 text-[13px] font-semibold capitalize text-[var(--text-primary)]">{record.type}</p>
                   </div>
                   <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-4">
-                    <Calendar size={16} className="text-[var(--status-info)]" />
-                    <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Created</p>
+                    <Calendar size={16} className="text-[var(--text-muted)]" />
+                    <p className="mt-3 text-[10.5px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Created</p>
                     <p className="mt-1 text-[13px] font-semibold text-[var(--text-primary)]">{record.createdAt ? new Date(record.createdAt).toLocaleDateString() : "Not available"}</p>
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export function RecordInspector({ record, onClose, primaryAction, secondaryActio
                 {properties.length ? properties.map(([key, value]) => (
                   <div key={key} className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-4 border-b border-[var(--border-subtle)] px-4 py-3.5 last:border-0">
                     <dt className="text-[11px] font-medium capitalize text-[var(--text-muted)]">{key.replace(/_/g, " ")}</dt>
-                    <dd className="break-words text-right text-[12px] font-semibold text-[var(--text-primary)]">{String(value ?? "Not available")}</dd>
+                    <dd className="break-words text-right text-[12.5px] font-medium text-[var(--text-primary)]">{String(value ?? "Not available")}</dd>
                   </div>
                 )) : (
                   <div className="px-4 py-8 text-center text-[12px] text-[var(--text-muted)]">No additional properties are available.</div>

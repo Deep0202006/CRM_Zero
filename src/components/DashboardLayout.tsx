@@ -29,12 +29,12 @@ import {
   Wifi,
   WifiOff,
   X,
-  Activity,
   WalletCards,
 } from "lucide-react";
 import { db, processSyncQueue } from "@/lib/db";
 import { syncFieldVisits } from "@/lib/fieldVisits/sync";
 import { AppLogo } from "@/components/AppLogo";
+import { LandingPage } from "@/components/LandingPage";
 import { CommandItem, CommandPalette } from "@/components/CommandPalette";
 import { VerifiedLogoutModal } from "@/components/VerifiedLogoutModal";
 import { FormEnterNavigator } from "@/components/FormEnterNavigator";
@@ -269,6 +269,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   }, [currentUser?.name]);
 
   if (pathname === "/login") return <>{children}</>;
+  if (pathname === "/" && !currentUser) return <LandingPage />;
 
   const internalNavGroups: NavGroup[] = [
     {
@@ -485,14 +486,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const navContent = (
     <>
       <div
-        className={`flex h-[76px] items-center border-b border-[var(--border-inverse)] px-4 ${navCollapsed ? "justify-center" : "justify-between"}`}
+        className={`flex h-[60px] items-center border-b border-[var(--border-inverse)] px-3.5 ${navCollapsed ? "justify-center" : "justify-between"}`}
       >
         <AppLogo collapsed={navCollapsed} inverse />
         {!navCollapsed && (
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] text-[var(--text-inverse-muted)] hover:bg-white/5 hover:text-white md:hidden"
+            className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] text-[var(--text-inverse-muted)] hover:bg-white/5 hover:text-white md:hidden"
             aria-label="Close navigation"
           >
             <X size={18} />
@@ -501,18 +502,18 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       </div>
 
       <nav
-        className="min-h-0 flex-1 overflow-y-auto px-3 py-4"
+        className="min-h-0 flex-1 overflow-y-auto px-2.5 py-3"
         aria-label="Primary navigation"
       >
-        <div className="space-y-5">
+        <div className="space-y-4">
           {visibleGroups.map((group) => (
             <div key={group.label}>
               {!navCollapsed && (
-                <p className="mb-2 px-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--text-inverse-muted)]/70">
+                <p className="mb-1.5 px-2 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[var(--text-inverse-muted)]/70">
                   {group.label}
                 </p>
               )}
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const active =
                     item.path === "/"
@@ -524,22 +525,22 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       href={item.path}
                       title={navCollapsed ? item.label : undefined}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex h-10 items-center rounded-[var(--radius-md)] text-[12px] font-medium transition-[background-color,color,transform] ${
-                        navCollapsed ? "justify-center px-0" : "gap-3 px-3"
+                      className={`group relative flex h-9 items-center rounded-[var(--radius-md)] text-[12.5px] font-medium transition-[background-color,color] ${
+                        navCollapsed ? "justify-center px-0" : "gap-2.5 px-2.5"
                       } ${
                         active
-                          ? "bg-[var(--surface-sidebar-active)] text-white shadow-[inset_0_0_0_1px_var(--surface-inverse-outline)]"
+                          ? "bg-[var(--surface-sidebar-active)] text-white"
                           : "text-[var(--text-inverse-muted)] hover:bg-[var(--surface-sidebar-hover)] hover:text-white"
                       }`}
                     >
                       {active && !navCollapsed && (
                         <span
-                          className="absolute left-0 h-5 w-[2px] rounded-r-full bg-[var(--brand-400)]"
+                          className="absolute left-0 h-4 w-[2px] rounded-r-full bg-[var(--signal)]"
                           aria-hidden="true"
                         />
                       )}
                       <span
-                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-[8px] ${active ? "bg-white/8 text-[var(--brand-300)]" : "text-current group-hover:bg-white/5"}`}
+                        className={`grid h-6 w-6 shrink-0 place-items-center ${active ? "text-[var(--signal)]" : "text-current"}`}
                       >
                         {item.icon}
                       </span>
@@ -555,20 +556,20 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </div>
       </nav>
 
-      <div className="border-t border-[var(--border-inverse)] p-3">
+      <div className="border-t border-[var(--border-inverse)] p-2.5">
         {!navCollapsed && (
-          <div className="mb-2 rounded-[var(--radius-md)] border border-[var(--border-inverse)] bg-white/[0.025] p-3">
+          <div className="mb-2 rounded-[var(--radius-md)] border border-[var(--border-inverse)] bg-white/[0.02] px-3 py-2">
             <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 text-[10px] font-semibold text-[var(--text-inverse-muted)]">
+              <span className="flex items-center gap-2 text-[10.5px] font-medium text-[var(--text-inverse-muted)]">
                 {isOnline ? (
-                  <Wifi size={13} className="text-[var(--brand-300)]" />
+                  <Wifi size={12} className="text-[var(--signal)]" />
                 ) : (
-                  <WifiOff size={13} className="text-[var(--status-danger)]" />
+                  <WifiOff size={12} className="text-[var(--status-danger)]" />
                 )}
                 {isOnline ? "Connected" : "Offline mode"}
               </span>
               {syncQueueCount > 0 && (
-                <span className="rounded-full bg-[var(--brand-400)]/15 px-2 py-0.5 text-[9px] font-bold text-[var(--brand-300)]">
+                <span className="rounded-[var(--radius-xs)] border border-[var(--border-inverse)] bg-white/5 px-1.5 py-0.5 text-[9.5px] font-semibold text-[var(--text-inverse)]">
                   {syncQueueCount} queued
                 </span>
               )}
@@ -578,7 +579,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <button
           type="button"
           onClick={toggleCollapsed}
-          className={`hidden h-9 w-full items-center rounded-[var(--radius-md)] text-[11px] font-medium text-[var(--text-inverse-muted)] transition hover:bg-[var(--surface-sidebar-hover)] hover:text-white md:flex ${navCollapsed ? "justify-center" : "gap-3 px-3"}`}
+          className={`hidden h-8 w-full items-center rounded-[var(--radius-md)] text-[11px] font-medium text-[var(--text-inverse-muted)] transition hover:bg-[var(--surface-sidebar-hover)] hover:text-white md:flex ${navCollapsed ? "justify-center" : "gap-2 px-2.5"}`}
           aria-label={
             navCollapsed ? "Expand navigation" : "Collapse navigation"
           }
@@ -601,7 +602,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <FormEnterNavigator />
       <a
         href="#main-content"
-        className="fixed left-4 top-3 z-[110] -translate-y-20 rounded-[var(--radius-md)] bg-[var(--brand-600)] px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-[110] -translate-y-20 rounded-[var(--radius-md)] bg-[var(--ink)] px-4 py-2 text-[13px] font-medium text-[var(--paper)] transition-transform focus:translate-y-0"
       >
         Skip to main content
       </a>
@@ -620,7 +621,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="fixed inset-0 z-[var(--z-sidebar)] md:hidden">
           <button
             type="button"
-            className="absolute inset-0 bg-[var(--surface-overlay)] backdrop-blur-[5px]"
+            className="absolute inset-0 bg-[var(--surface-overlay)]"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
           />
@@ -638,12 +639,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="relative z-[var(--z-topbar)] flex h-[var(--topbar-height)] shrink-0 items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-topbar)] px-3 backdrop-blur-xl sm:px-5 lg:px-6">
+        <header className="relative z-[var(--z-topbar)] flex h-[var(--topbar-height)] shrink-0 items-center gap-2.5 border-b border-[var(--border-subtle)] bg-[var(--surface-topbar)] px-3 sm:px-4 lg:px-5">
           <button
             ref={mobileMenuButtonRef}
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] md:hidden"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] md:hidden"
             aria-label="Open navigation"
             aria-expanded={mobileOpen}
             aria-controls="mobile-primary-navigation"
@@ -653,13 +654,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="hidden text-[11px] font-medium text-[var(--text-muted)] sm:inline">
-                ZeroData CRM
+              <span className="hidden text-[11.5px] font-medium text-[var(--text-muted)] sm:inline">
+                ZeroData
               </span>
               <span className="hidden text-[var(--border-strong)] sm:inline">
                 /
               </span>
-              <span className="truncate text-[13px] font-semibold text-[var(--text-primary)]">
+              <span className="truncate text-[13px] font-medium text-[var(--text-primary)]">
                 {activeItem?.label || "Workspace"}
               </span>
             </div>
@@ -668,12 +669,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="hidden h-9 min-w-[260px] max-w-[360px] items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-3 text-left text-[12px] text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-primary)] lg:flex"
+            className="hidden h-8 min-w-[240px] max-w-[340px] items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-2.5 text-left text-[12px] text-[var(--text-muted)] transition hover:border-[var(--border-default)] hover:bg-[var(--surface-primary)] lg:flex"
             aria-label="Open global search"
           >
-            <Search size={15} />
+            <Search size={14} />
             <span className="flex-1">Search CRM</span>
-            <kbd className="rounded border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--text-muted)]">
+            <kbd className="rounded-[var(--radius-xs)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-1.5 py-0.5 text-[9.5px] font-medium text-[var(--text-muted)]">
               Ctrl K
             </kbd>
           </button>
@@ -681,19 +682,19 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:hidden"
+            className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] lg:hidden"
             aria-label="Search CRM"
           >
-            <Search size={17} />
+            <Search size={16} />
           </button>
 
           <button
             type="button"
             onClick={toggleTheme}
-            className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             aria-label={`Use ${theme === "light" ? "dark" : "light"} theme`}
           >
-            {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
+            {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
           </button>
 
           <div ref={syncRef} className="relative">
@@ -703,15 +704,15 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 setProfileOpen(false);
                 setSyncOpen((open) => !open);
               }}
-              className="relative grid h-9 w-9 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              className="relative grid h-8 w-8 place-items-center rounded-[var(--radius-md)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               aria-label="Open sync status"
               aria-haspopup="dialog"
               aria-expanded={syncOpen}
             >
-              {isOnline ? <Wifi size={17} /> : <WifiOff size={17} />}
+              {isOnline ? <Wifi size={16} /> : <WifiOff size={16} />}
               {(syncQueueCount > 0 || failedSyncCount > 0) && (
                 <span
-                  className={`absolute right-1.5 top-1.5 h-2 w-2 rounded-full ring-2 ring-[var(--surface-primary)] ${failedSyncCount > 0 ? "bg-[var(--status-danger)]" : "bg-[var(--brand-500)]"}`}
+                  className={`absolute right-1 top-1 h-1.5 w-1.5 rounded-full ring-2 ring-[var(--surface-topbar)] ${failedSyncCount > 0 ? "bg-[var(--status-danger)]" : "bg-[var(--signal)]"}`}
                 />
               )}
             </button>
@@ -719,28 +720,28 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               <div
                 role="dialog"
                 aria-label="Workspace sync status"
-                className="absolute right-0 top-11 w-[300px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] shadow-[var(--shadow-popover)]"
+                className="absolute right-0 top-10 w-[288px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] shadow-[var(--shadow-popover)]"
               >
-                <div className="border-b border-[var(--border-subtle)] px-4 py-3">
-                  <p className="text-[13px] font-semibold text-[var(--text-primary)]">
+                <div className="border-b border-[var(--border-subtle)] px-3.5 py-2.5">
+                  <p className="text-[12.5px] font-semibold text-[var(--text-primary)]">
                     Workspace status
                   </p>
                   <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                     Connectivity and offline sync queue
                   </p>
                 </div>
-                <div className="space-y-2 p-3">
-                  <div className="flex items-center gap-3 rounded-[var(--radius-md)] bg-[var(--surface-secondary)] p-3">
+                <div className="space-y-2 p-2.5">
+                  <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-2.5">
                     <span
-                      className={`grid h-8 w-8 place-items-center rounded-[var(--radius-md)] ${isOnline ? "bg-[var(--status-success-soft)] text-[var(--status-success)]" : "bg-[var(--status-danger-soft)] text-[var(--status-danger)]"}`}
+                      className={`grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] ${isOnline ? "bg-[var(--status-success-soft)] text-[var(--status-success)]" : "bg-[var(--status-danger-soft)] text-[var(--status-danger)]"}`}
                     >
-                      {isOnline ? <Wifi size={15} /> : <WifiOff size={15} />}
+                      {isOnline ? <Wifi size={14} /> : <WifiOff size={14} />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[12px] font-semibold text-[var(--text-primary)]">
+                      <p className="text-[12px] font-medium text-[var(--text-primary)]">
                         {isOnline ? "Online" : "Offline"}
                       </p>
-                      <p className="text-[10px] text-[var(--text-muted)]">
+                      <p className="text-[10.5px] text-[var(--text-muted)]">
                         {isOnline
                           ? "Changes can sync to the server."
                           : "Changes stay safely in the local queue."}
@@ -748,21 +749,21 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3">
-                      <p className="text-[20px] font-semibold tabular-nums text-[var(--text-primary)]">
+                    <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-2.5">
+                      <p className="text-[18px] font-semibold tabular-nums text-[var(--text-primary)]">
                         {syncQueueCount}
                       </p>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                      <p className="text-[10px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">
                         Queued
                       </p>
                     </div>
-                    <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3">
+                    <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-2.5">
                       <p
-                        className={`text-[20px] font-semibold tabular-nums ${failedSyncCount ? "text-[var(--status-danger)]" : "text-[var(--text-primary)]"}`}
+                        className={`text-[18px] font-semibold tabular-nums ${failedSyncCount ? "text-[var(--status-danger)]" : "text-[var(--text-primary)]"}`}
                       >
                         {failedSyncCount}
                       </p>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                      <p className="text-[10px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">
                         Needs review
                       </p>
                     </div>
@@ -772,31 +773,31 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             )}
           </div>
 
-          <div ref={profileRef} className="relative ml-1">
+          <div ref={profileRef} className="relative ml-0.5">
             <button
               type="button"
               onClick={() => {
                 setSyncOpen(false);
                 setProfileOpen((open) => !open);
               }}
-              className="flex h-10 items-center gap-2 rounded-[var(--radius-md)] px-1.5 transition hover:bg-[var(--surface-hover)] sm:pr-2.5"
+              className="flex h-9 items-center gap-2 rounded-[var(--radius-md)] px-1 transition hover:bg-[var(--surface-hover)] sm:pr-2"
               aria-expanded={profileOpen}
               aria-haspopup="menu"
               aria-label="Open user menu"
             >
-              <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-[var(--brand-100)] text-[11px] font-bold text-[var(--brand-800)]">
+              <span className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[10.5px] font-semibold text-[var(--text-primary)]">
                 {isLoading ? "…" : initials}
               </span>
               <span className="hidden max-w-[150px] min-w-0 text-left sm:block">
-                <span className="block truncate text-[11px] font-semibold text-[var(--text-primary)]">
+                <span className="block truncate text-[11.5px] font-medium text-[var(--text-primary)]">
                   {currentUser?.name || "Loading account"}
                 </span>
-                <span className="block truncate text-[9px] text-[var(--text-muted)]">
+                <span className="block truncate text-[9.5px] text-[var(--text-muted)]">
                   {roleLabel}
                 </span>
               </span>
               <ChevronDown
-                size={14}
+                size={13}
                 className="hidden text-[var(--text-muted)] sm:block"
               />
             </button>
@@ -804,31 +805,31 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               <div
                 role="menu"
                 aria-label="User menu"
-                className="absolute right-0 top-12 w-[270px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] shadow-[var(--shadow-popover)]"
+                className="absolute right-0 top-11 w-[268px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-elevated)] shadow-[var(--shadow-popover)]"
               >
-                <div className="border-b border-[var(--border-subtle)] p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-[var(--brand-100)] text-[12px] font-bold text-[var(--brand-800)]">
+                <div className="border-b border-[var(--border-subtle)] p-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[11px] font-semibold text-[var(--text-primary)]">
                       {initials}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-semibold text-[var(--text-primary)]">
+                      <p className="truncate text-[13px] font-medium text-[var(--text-primary)]">
                         {currentUser?.name || "ZeroData user"}
                       </p>
-                      <p className="mt-0.5 truncate text-[10px] text-[var(--text-muted)]">
+                      <p className="mt-0.5 truncate text-[10.5px] text-[var(--text-muted)]">
                         {roleLabel}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="p-2">
+                <div className="p-1.5">
                   <button
                     type="button"
                     role="menuitem"
                     onClick={toggleTheme}
-                    className="flex w-full items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-left text-[12px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                    className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[12.5px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                   >
-                    {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+                    {theme === "light" ? <Moon size={15} /> : <Sun size={15} />}
                     Use {theme === "light" ? "dark" : "light"} theme
                   </button>
                   <button
@@ -842,13 +843,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         setLogoutOpen(true);
                       }
                     }}
-                    className="flex w-full items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-left text-[12px] font-medium text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)]"
+                    className="flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-left text-[12.5px] font-medium text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)]"
                   >
-                    <LogOut size={16} />
+                    <LogOut size={15} />
                     Sign out securely
                   </button>
                   {!isErpPartnerViewer && (
-                    <p className="px-3 pb-2 text-[10px] leading-4 text-[var(--text-muted)]">
+                    <p className="px-2.5 pb-1.5 text-[10.5px] leading-4 text-[var(--text-muted)]">
                       Use Logout to record your clock-out. Closing the browser
                       does not complete attendance.
                     </p>
@@ -863,7 +864,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           id="main-content"
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
         >
-          <div className="px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">
+          <div className="px-3 py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
             {children}
           </div>
         </main>

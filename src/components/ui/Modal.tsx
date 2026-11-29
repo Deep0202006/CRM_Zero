@@ -84,17 +84,17 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             <h2 id={titleId} className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
               {title}
             </h2>
-            {description && <p id={descriptionId} className="mt-1 text-[13px] leading-5 text-[var(--text-muted)]">{description}</p>}
+            {description && <p id={descriptionId} className="mt-1 text-[12.5px] leading-5 text-[var(--text-muted)]">{description}</p>}
           </div>
           <button
             ref={closeRef}
             data-modal-close
             type="button"
             onClick={onClose}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[var(--text-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--radius-sm)] text-[var(--text-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             aria-label="Close dialog"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
         <div className="px-5 py-5 sm:px-6">{children}</div>

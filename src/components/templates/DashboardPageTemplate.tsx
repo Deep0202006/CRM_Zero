@@ -44,9 +44,9 @@ export function DashboardPageTemplate({
       {attentionQueue && <section aria-label="Attention queue">{attentionQueue}</section>}
       {kpis && <section aria-label="Operational metrics">{kpis}</section>}
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:gap-6">
-        <div className={contextPanel ? "space-y-5 xl:col-span-8" : "space-y-5 xl:col-span-12"}>{mainContent}</div>
-        {contextPanel && <aside className="space-y-5 xl:col-span-4">{contextPanel}</aside>}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12 xl:gap-5">
+        <div className={contextPanel ? "space-y-4 xl:col-span-8" : "space-y-4 xl:col-span-12"}>{mainContent}</div>
+        {contextPanel && <aside className="space-y-4 xl:col-span-4">{contextPanel}</aside>}
       </div>
     </div>
   );

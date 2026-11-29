@@ -1,0 +1,18 @@
+# Taste
+- Dislikes generic "AI slop" UI; wants interfaces redesigned using established design libraries and guidelines — specifically referenced ui.aceternity.com, vibrant.design, and Vercel's web design guidelines — and installed the `no-ai-slop` skill globally to enforce this. Confidence: 0.85
+- Rejects "AI slop" color schemes: explicitly objects to rainbow / multi-hue gradient palettes and gradient-filled headlines, preferring a restrained, professional palette built on a single brand accent. Confidence: 0.8
+- When given a reference URL for a design, expects the implementation to closely mirror that reference's layout, typography, and visual language ("same design"), not a loose reinterpretation. Confidence: 0.6
+- Wants UI sections — hero, buttons, CTA band, footer, bento grid, charts/graphs — built as reusable shared components (and the Button/variant layer extended) rather than one-off per-page markup. Confidence: 0.65
+- Expects the assistant to build on prior sessions' existing artifacts — run/continue inside the already-created git worktrees and check what the previous session already did instead of redoing setup or re-inventing the approach from scratch. Confidence: 0.6
+- Wants work consolidated into a single worktree/branch and continued in place — not split across two or more parallel worktrees or duplicate folders. Confidence: 0.65
+- Wants finished UI changes copied/replaced directly onto `main` (working tree) rather than left sitting on feature branches, so that pushing immediately publishes the new UI. Confidence: 0.55
+- Expects UI to be functional, not mockup-shaped: every interactive element (FAQ accordion, buttons, hero visuals, loading/submit state) must actually work end to end — "not just only show pieces" — and dead, permanently-loading, or purely decorative controls are treated as defects to fix. Confidence: 0.85
+- Dislikes duplicated UI that performs one action (e.g. "Log in" and "Sign in" both linking to the same page) — wants a single entry point per action instead of redundant copies. Confidence: 0.65
+- Rarely accepts a first pass as done; treats "it's okay/medium" as a request for another round of layout polish, interaction detail, and animation refinement. Confidence: 0.65
+- When reviewing a design, wants existing sections fixed and polished rather than more sections added ("not more section, more polish"). Confidence: 0.55
+- Expects verification to cover both sides: actually run the local dev server (smoke-test pages live) AND confirm the production build works — a typecheck/build alone is not accepted as "done". Confidence: 0.7
+- Treats CI/CI-CD as part of "done": wants the GitHub Actions jobs and the Vercel deployment/build checked and passing before a change is considered ready to open a PR ("check it firstly then I pull request"). Confidence: 0.55
+- Treats existing test files as fixed constraints during refactors/polish: the code must be adapted until the tests pass, not the tests edited to match new code. Confidence: 0.6
+- When porting work between branches/worktrees, expects complete, exhaustive porting with nothing silently dropped ("without missing any of the file") and an explicit completeness check against every source folder. Confidence: 0.65
+- Wants project tool config committed with the repo — when the assistant stripped `.commandcode/` and taste files out of the commit as "personal noise", the user asked for them to be pushed too. Confidence: 0.6
+- Prefers pushing branches straight to the upstream repository with a provided access token (no fork-based PR flow) when the assistant's credentials lack write access. Confidence: 0.6

@@ -161,7 +161,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     if (!isLoading && !currentUser && typeof window !== "undefined") {
       const path = window.location.pathname;
-      if (path !== "/login") {
+      if (path !== "/login" && path !== "/") {
         window.location.href = "/login";
       }
     }

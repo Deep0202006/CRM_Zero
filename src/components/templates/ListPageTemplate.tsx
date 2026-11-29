@@ -35,7 +35,7 @@ export function ListPageTemplate({
       <PageHeader title={title} description={subtitle} eyebrow={eyebrow} icon={icon} actions={primaryAction} meta={headerMeta} />
 
       {(toolbar || activeFilterChips) && (
-        <section className="space-y-3" aria-label="List controls">
+        <section className="space-y-2.5" aria-label="List controls">
           {toolbar && <div className="surface-toolbar">{toolbar}</div>}
           {activeFilterChips && <div className="flex flex-wrap items-center gap-2">{activeFilterChips}</div>}
         </section>

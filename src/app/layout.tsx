@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import BackendEnvironmentBoundary from "@/components/BackendEnvironmentBoundary";
+import { AppBootSplash } from "@/components/AppBootSplash";
 
 const inter = localFont({
   src: "./fonts/InterVariable.woff2",
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="min-h-full bg-canvas text-[var(--text-primary)]">
+        <AppBootSplash />
         <BackendEnvironmentBoundary>{children}</BackendEnvironmentBoundary>
       </body>
     </html>

@@ -8,7 +8,6 @@ import { AlertCircle, CheckCircle2, Link2, Download, ArrowRightLeft } from "luci
 import { SearchableSelect, SearchableOption } from "@/components/SearchableSelect";
 import { QueueList } from "@/components/QueueList";
 import { Button } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MetricCard } from "@/components/ui/MetricCard";
 import excelUsers from "@/lib/excel_users.json";
@@ -55,8 +54,11 @@ export default function MappingsPage() {
           if (safeRows.length) await db.mapping_requests.bulkPut(safeRows);
         }
       }
-      const allMaps = await db.mapping_requests.orderBy("created_at").reverse().limit(50).toArray();
-      setMappingUsers(await db.users.toArray());
+      const [allMaps, mappingUsers] = await Promise.all([
+        db.mapping_requests.orderBy("created_at").reverse().limit(50).toArray(),
+        db.users.toArray(),
+      ]);
+      setMappingUsers(mappingUsers);
       setMappings(allMaps);
     } catch (err) {
       console.error(err);
@@ -265,7 +267,7 @@ export default function MappingsPage() {
 
             <div className="flex items-center gap-3" aria-hidden="true">
               <span className="h-px flex-1 bg-[var(--border-subtle)]" />
-              <span className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--brand-600)]"><ArrowRightLeft size={14} className="rotate-90" /></span>
+              <span className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-muted)]"><ArrowRightLeft size={14} className="rotate-90" /></span>
               <span className="h-px flex-1 bg-[var(--border-subtle)]" />
             </div>
 
@@ -276,7 +278,7 @@ export default function MappingsPage() {
               ) : (
                 <textarea value={secondaryNames} onChange={(event) => setSecondaryNames(event.target.value)} placeholder={`Enter one ${secondaryLabel.toLowerCase()} per line or separate names with commas`} rows={5} className="field-control resize-y" required />
               )}
-              {cardinality === "1:N" && <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">Each valid name becomes a separate pending mapping request.</p>}
+              {cardinality === "1:N" && <p className="mt-1.5 text-[11.5px] leading-5 text-[var(--text-muted)]">Each valid name becomes a separate pending mapping request.</p>}
             </div>
 
             <div>
@@ -300,10 +302,10 @@ export default function MappingsPage() {
             id: mapping.request_id,
             primaryNode: (
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">Retailer → Distributor</p>
-                <p className="mt-1.5 text-[13px] font-semibold leading-5 text-[var(--text-primary)]">{formatIdentity(mapping.retailer_name_unregistered, mapping.retailer_lead_id, "Retailer")}</p>
-                <p className="mt-1 flex items-center gap-2 text-[12px] text-[var(--text-secondary)]"><ArrowRightLeft size={12} className="text-[var(--brand-600)]" /> {formatIdentity(mapping.distributor_name_unregistered, mapping.distributor_lead_id, "Distributor")}</p>
-                <p className="mt-1 text-[12px] text-[var(--text-secondary)]">Logged by: {userLabel(mapping.requested_by, mapping.requested_by_name_snapshot, mapping.requested_by_id_snapshot)}</p><p className="mt-1 text-[12px] text-[var(--text-secondary)]">Completed by: {mapping.status === "Completed" ? userLabel(mapping.mapped_by, mapping.mapped_by_name_snapshot, mapping.mapped_by_id_snapshot) : "—"}</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Retailer → Distributor</p>
+                <p className="mt-1.5 text-[13px] font-medium leading-5 text-[var(--text-primary)]">{formatIdentity(mapping.retailer_name_unregistered, mapping.retailer_lead_id, "Retailer")}</p>
+                <p className="mt-1 flex items-center gap-2 text-[12.5px] text-[var(--text-secondary)]"><ArrowRightLeft size={12} className="text-[var(--text-muted)]" /> {formatIdentity(mapping.distributor_name_unregistered, mapping.distributor_lead_id, "Distributor")}</p>
+                <p className="mt-1 text-[12.5px] text-[var(--text-secondary)]">Logged by: {userLabel(mapping.requested_by, mapping.requested_by_name_snapshot, mapping.requested_by_id_snapshot)}</p><p className="mt-1 text-[12.5px] text-[var(--text-secondary)]">Completed by: {mapping.status === "Completed" ? userLabel(mapping.mapped_by, mapping.mapped_by_name_snapshot, mapping.mapped_by_id_snapshot) : "—"}</p>
               </div>
             ),
             statusText: mapping.status,
@@ -312,7 +314,10 @@ export default function MappingsPage() {
             actions: mapping.requested_by === currentUser?.user_id ? (
               <Button size="sm" variant="outline" onClick={() => editMapping(mapping)}>Update</Button>
             ) : mapping.status === "Completed" ? (
-              <Chip variant="success" size="sm"><CheckCircle2 size={10} /> Verified</Chip>
+              <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color-mix(in_srgb,var(--status-success)_24%,transparent)] bg-[var(--status-success-soft)] px-2 py-[3px] text-[10.5px] font-medium text-[var(--status-success)]">
+                <CheckCircle2 size={10} className="shrink-0" aria-hidden="true" />
+                Verified
+              </span>
             ) : undefined,
           }))}
           emptyMessage="No mapping requests have been created."
