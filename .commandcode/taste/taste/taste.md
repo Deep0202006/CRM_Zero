@@ -13,3 +13,4 @@
 - Expects verification to cover both sides: actually run the local dev server (smoke-test pages live) AND confirm the production build works — a typecheck/build alone is not accepted as "done". Confidence: 0.7
 - Treats existing test files as fixed constraints during refactors/polish: the code must be adapted until the tests pass, not the tests edited to match new code. Confidence: 0.6
 - When porting work between branches/worktrees, expects complete, exhaustive porting with nothing silently dropped ("without missing any of the file") and an explicit completeness check against every source folder. Confidence: 0.65
+- Prefers pushing branches straight to the upstream repository with a provided access token (no fork-based PR flow) when the assistant's credentials lack write access. Confidence: 0.6
