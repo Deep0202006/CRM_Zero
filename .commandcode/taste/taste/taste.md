@@ -11,6 +11,7 @@
 - Rarely accepts a first pass as done; treats "it's okay/medium" as a request for another round of layout polish, interaction detail, and animation refinement. Confidence: 0.65
 - When reviewing a design, wants existing sections fixed and polished rather than more sections added ("not more section, more polish"). Confidence: 0.55
 - Expects verification to cover both sides: actually run the local dev server (smoke-test pages live) AND confirm the production build works — a typecheck/build alone is not accepted as "done". Confidence: 0.7
+- Treats CI/CI-CD as part of "done": wants the GitHub Actions jobs and the Vercel deployment/build checked and passing before a change is considered ready to open a PR ("check it firstly then I pull request"). Confidence: 0.55
 - Treats existing test files as fixed constraints during refactors/polish: the code must be adapted until the tests pass, not the tests edited to match new code. Confidence: 0.6
 - When porting work between branches/worktrees, expects complete, exhaustive porting with nothing silently dropped ("without missing any of the file") and an explicit completeness check against every source folder. Confidence: 0.65
 - Wants project tool config committed with the repo — when the assistant stripped `.commandcode/` and taste files out of the commit as "personal noise", the user asked for them to be pushed too. Confidence: 0.6
