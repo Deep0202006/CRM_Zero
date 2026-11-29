@@ -1,0 +1,130 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--surface-canvas, #f3f6f5);
+  color: var(--text-primary, #0b1f1a);
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 450ms ease,
+    visibility 0s linear 0s;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 450ms ease,
+    visibility 0s linear 450ms;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  border: 2px solid color-mix(in srgb, var(--signal, #16a34a) 32%, transparent);
+  animation: zdBootRing 1600ms ease-in-out infinite;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  object-fit: contain;
+  animation: zdBootPulse 1600ms ease-in-out infinite;
+  box-shadow: 0 12px 30px rgba(15, 60, 45, 0.18);
+}
+
+.word {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+}
+
+.tag {
+  margin: -6px 0 0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-muted, #5b6b64);
+  text-indent: 0.26em;
+}
+
+.bar {
+  position: relative;
+  width: 128px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-muted, #5b6b64) 20%, transparent);
+  overflow: hidden;
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--signal, #16a34a);
+  animation: zdBootBar 1600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes zdBootPulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zdBootRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0.85);
+    opacity: 0.2;
+  }
+}
+
+@keyframes zdBootBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .logo,
+  .barFill {
+    animation: none;
+  }
+}

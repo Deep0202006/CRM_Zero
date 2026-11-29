@@ -1005,6 +1005,8 @@
       "codeRoots": [
         "src/app/globals.css",
         "src/app/layout.tsx",
+        "src/components/AppBootSplash.tsx",
+        "src/components/AppBootSplash.module.css",
         "src/components/AppLogo.tsx",
         "src/components/CommandPalette.tsx",
         "src/components/DashboardLayout.tsx",
