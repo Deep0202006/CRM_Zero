@@ -6,14 +6,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
   background: var(--surface-canvas, #f3f6f5);
   color: var(--text-primary, #0b1f1a);
   pointer-events: none;
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 420ms ease,
+    opacity 380ms ease,
     visibility 0s linear 0s;
 }
 
@@ -21,51 +21,54 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 420ms ease,
-    visibility 0s linear 420ms;
+    opacity 380ms ease,
+    visibility 0s linear 380ms;
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  animation: zdBootIn 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   object-fit: contain;
-  animation: zdBootIn 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: zdBootMark 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.type {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
 }
 
 .word {
-  margin: 0;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
-  animation: zdBootFade 520ms ease 80ms both;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--text-primary, #0b1f1a);
 }
 
 .tag {
-  margin: -8px 0 0;
-  font-size: 9px;
+  margin-top: 5px;
+  font-size: 8.5px;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--text-muted, #5b6b64);
-  text-indent: 0.26em;
-  animation: zdBootFade 520ms ease 140ms both;
 }
 
 .bar {
-  width: 132px;
+  width: 148px;
   height: 2px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--text-muted, #5b6b64) 18%, transparent);
   overflow: hidden;
+  animation: zdBootFade 320ms ease 180ms both;
 }
 
 .barFill {
@@ -74,13 +77,24 @@
   width: 100%;
   transform-origin: left center;
   background: var(--signal, #16a34a);
-  animation: zdBootLine 1400ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: zdBootLine 1180ms cubic-bezier(0.4, 0, 0.2, 1) 180ms forwards;
 }
 
 @keyframes zdBootIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.96);
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zdBootMark {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
@@ -91,11 +105,9 @@
 @keyframes zdBootFade {
   from {
     opacity: 0;
-    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -109,9 +121,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lockup,
   .logo,
-  .word,
-  .tag,
+  .bar,
   .barFill {
     animation: none;
   }

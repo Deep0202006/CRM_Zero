@@ -22,6 +22,7 @@ import {
 } from "@pikaicons/core-free";
 import { Icon } from "@/components/vibrant/Icon";
 import { Hero } from "@/components/vibrant/Hero";
+import { BentoCard, BentoGrid } from "@/components/vibrant/BentoGrid";
 import { CtaBand, Footer } from "@/components/vibrant/Sections";
 import { Accordion, Reveal, Spotlight } from "@/components/vibrant/Micro";
 import { ButtonLink } from "@/components/ui/Button";
@@ -523,28 +524,55 @@ export function LandingPage() {
           </div>
         </Reveal>
 
-        <Reveal delay={140}>
-          <div className={styles.roleGrid}>
-            {ROLES.map((role) => (
-              <article key={role.name} className={styles.roleCard}>
-                <span className={styles.roleCardIcon} aria-hidden="true">
-                  <Icon icon={role.icon} size={16} />
-                </span>
-                <h3 className={styles.roleCardName}>{role.name}</h3>
-                <dl className={styles.roleCardMeta}>
-                  <div>
-                    <dt>Writes</dt>
-                    <dd>{role.writes}</dd>
-                  </div>
-                  <div>
-                    <dt>Reads</dt>
-                    <dd>{role.reads}</dd>
-                  </div>
-                </dl>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+        <BentoGrid className={styles.roleBento}>
+            <BentoCard
+              span={4}
+              tone="ink"
+              icon={<Icon icon={ROLES[0].icon} size={18} />}
+              title={ROLES[0].name}
+              copy="Writes the visit. Every other team reads it."
+            >
+              <span className={styles.bentoChips} aria-hidden="true">
+                <span>Check-in</span>
+                <span>Evidence</span>
+                <span>Clock-in</span>
+              </span>
+            </BentoCard>
+            <BentoCard
+              span={2}
+              stat={{ value: "1", label: "client identity" }}
+              copy="The row all four teams share."
+            />
+            <BentoCard
+              span={2}
+              icon={<Icon icon={ROLES[1].icon} size={18} />}
+              title={ROLES[1].name}
+              list={[
+                `Reads: ${ROLES[1].reads}`,
+                `Writes: ${ROLES[1].writes}`,
+              ]}
+            />
+            <BentoCard
+              span={2}
+              tone="tint"
+              icon={<Icon icon={ROLES[2].icon} size={18} />}
+              title={ROLES[2].name}
+              list={[
+                `Reads: ${ROLES[2].reads}`,
+                `Writes: ${ROLES[2].writes}`,
+              ]}
+            />
+            <BentoCard
+              span={2}
+              tone="warm"
+              icon={<Icon icon={ROLES[3].icon} size={18} />}
+              title={ROLES[3].name}
+              list={[
+                `Reads: ${ROLES[3].reads}`,
+                `Writes: ${ROLES[3].writes}`,
+              ]}
+            />
+          </BentoGrid>
       </section>
 
       <section id="workspace" className={styles.darkSection} aria-labelledby="workspace-title">

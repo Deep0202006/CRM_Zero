@@ -13,8 +13,10 @@ export function AppBootSplash() {
   useEffect(() => {
     const automated =
       typeof navigator !== "undefined" && navigator.webdriver === true;
-    const duration = automated ? 0 : BOOT_SPLASH_MS;
-    const timer = window.setTimeout(() => setHidden(true), duration);
+    const timer = window.setTimeout(
+      () => setHidden(true),
+      automated ? 0 : BOOT_SPLASH_MS,
+    );
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -23,18 +25,20 @@ export function AppBootSplash() {
       className={`${styles.splash} ${hidden ? styles.hidden : ""}`}
       aria-hidden="true"
     >
-      <span className={styles.mark}>
+      <span className={styles.lockup}>
         <Image
           src="/logo-icon.png"
           alt=""
-          width={64}
-          height={64}
+          width={40}
+          height={40}
           priority
           className={styles.logo}
         />
+        <span className={styles.type}>
+          <span className={styles.word}>ZERODATA</span>
+          <span className={styles.tag}>Operations CRM</span>
+        </span>
       </span>
-      <p className={styles.word}>ZERODATA</p>
-      <p className={styles.tag}>Operations CRM</p>
       <span className={styles.bar}>
         <span className={styles.barFill} />
       </span>

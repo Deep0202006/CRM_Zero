@@ -165,6 +165,28 @@
   gap: 14px;
 }
 
+/* One reveal for the whole set, staggered in reading order. */
+.bento[data-shown="true"] > .bentoCard {
+  animation: bentoRise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bento[data-shown="true"] > .bentoCard:nth-child(2) { animation-delay: 90ms; }
+.bento[data-shown="true"] > .bentoCard:nth-child(3) { animation-delay: 180ms; }
+.bento[data-shown="true"] > .bentoCard:nth-child(4) { animation-delay: 270ms; }
+.bento[data-shown="true"] > .bentoCard:nth-child(5) { animation-delay: 360ms; }
+.bento[data-shown="true"] > .bentoCard:nth-child(6) { animation-delay: 450ms; }
+
+@keyframes bentoRise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .bentoCard {
   position: relative;
   grid-column: span 2;
@@ -198,7 +220,6 @@
 }
 
 .bentoCard {
-  cursor: pointer;
   outline: none;
 }
 
@@ -599,6 +620,10 @@
   .stageMeterFill {
     transition: none;
     transform: none;
+  }
+
+  .bento[data-shown="true"] > .bentoCard {
+    animation: none;
   }
 }
 

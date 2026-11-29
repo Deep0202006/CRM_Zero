@@ -28,25 +28,11 @@ export function BentoCard({
   tone = "plain",
   className = "",
 }: BentoCardProps) {
-  const [selected, setSelected] = React.useState(false);
-
   return (
     <article
       className={`${s.bentoCard} ${className}`}
       data-span={span}
       data-tone={tone === "plain" ? undefined : tone}
-      data-selected={selected ? "true" : "false"}
-      tabIndex={0}
-      role="group"
-      aria-pressed={selected}
-      onClick={() => setSelected((value) => !value)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          setSelected((value) => !value);
-        }
-        if (event.key === "Escape") setSelected(false);
-      }}
     >
       {icon && (
         <span className={s.bentoIcon} aria-hidden="true">
@@ -82,5 +68,36 @@ export interface BentoGridProps {
 }
 
 export function BentoGrid({ children, className = "" }: BentoGridProps) {
-  return <div className={`${s.bento} ${className}`}>{children}</div>;
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  // Reveal the set once, in reading order, when it enters view.
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const reduce = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduce || typeof IntersectionObserver === "undefined") {
+      node.dataset.shown = "true";
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          node.dataset.shown = "true";
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={`${s.bento} ${className}`}>
+      {children}
+    </div>
+  );
 }
