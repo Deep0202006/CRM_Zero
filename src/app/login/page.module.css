@@ -473,6 +473,60 @@
   }
 }
 
+@media (max-width: 520px) {
+  .page {
+    padding: 14px;
+  }
+
+  .brand {
+    gap: 12px;
+    padding: 20px 22px;
+  }
+
+  .brandBody {
+    display: none;
+  }
+
+  .logo {
+    max-width: 200px;
+    height: auto;
+  }
+
+  .formPanel {
+    padding: 22px;
+  }
+
+  .formInner {
+    width: 100%;
+    max-width: none;
+  }
+
+  .back {
+    margin-bottom: 16px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .metaRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    padding: 0;
+  }
+
+  .shell {
+    border-radius: 0;
+    border-inline: 0;
+    min-height: 100dvh;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 1.4s;
