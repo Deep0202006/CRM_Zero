@@ -1004,7 +1004,15 @@
       ],
       "codeRoots": [
         "src/app/globals.css",
-        "src/app/layout.tsx"
+        "src/app/layout.tsx",
+        "src/components/AppLogo.tsx",
+        "src/components/CommandPalette.tsx",
+        "src/components/DashboardLayout.tsx",
+        "src/components/LandingPage.tsx",
+        "src/components/LandingPage.module.css",
+        "src/components/QueueList.tsx",
+        "src/components/templates",
+        "src/components/vibrant"
       ],
       "serverBoundaries": [],
       "contractPaths": [
@@ -1064,6 +1072,7 @@
         "playwright.isolation.config.ts",
         "scripts/test/server-only.cjs",
         "tsconfig.json",
+        ".commandcode/settings.json",
         ".github/**",
         ".codex/**"
       ],
