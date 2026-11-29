@@ -628,6 +628,10 @@
 }
 
 @media (max-width: 1023px) {
+  .bento > .bentoCard:nth-child(1) {
+    grid-column: span 6;
+  }
+
   .heroInner {
     grid-template-columns: minmax(0, 1fr);
     text-align: center;
@@ -656,6 +660,14 @@
 }
 
 @media (max-width: 640px) {
+  .bento {
+    gap: 10px;
+  }
+
+  .bentoCard {
+    padding: 18px;
+  }
+
   .bentoCard,
   .bentoCard[data-span="2"],
   .bentoCard[data-span="3"],
