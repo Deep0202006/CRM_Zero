@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import styles from "./AppBootSplash.module.css";
 
 /** How long the boot splash (and its logo) stays on screen. */
-export const BOOT_SPLASH_MS = 1600;
+export const BOOT_SPLASH_MS = 1400;
 
 export function AppBootSplash() {
   const [hidden, setHidden] = useState(false);
@@ -23,17 +23,16 @@ export function AppBootSplash() {
       className={`${styles.splash} ${hidden ? styles.hidden : ""}`}
       aria-hidden="true"
     >
-      <div className={styles.mark}>
-        <span className={styles.ring} />
+      <span className={styles.mark}>
         <Image
           src="/logo-icon.png"
           alt=""
-          width={72}
-          height={72}
+          width={64}
+          height={64}
           priority
           className={styles.logo}
         />
-      </div>
+      </span>
       <p className={styles.word}>ZERODATA</p>
       <p className={styles.tag}>Operations CRM</p>
       <span className={styles.bar}>
