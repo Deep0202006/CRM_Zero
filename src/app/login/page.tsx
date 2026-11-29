@@ -132,7 +132,7 @@ export default function LoginPage() {
             <span className={styles.formMark} aria-hidden="true">
               <Icon icon={ShieldCheckIcon} size={18} />
             </span>
-            <h2 id="login-title" className={styles.title}>Sign in</h2>
+            <h2 id="login-title" className={styles.title}>Sign in to your account</h2>
             <p className={styles.subtitle}>Use the credentials issued by your administrator.</p>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
