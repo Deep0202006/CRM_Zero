@@ -132,3 +132,17 @@
     transform: none;
   }
 }
+
+@media (max-width: 360px) {
+  .lockup {
+    gap: 10px;
+  }
+
+  .word {
+    letter-spacing: 0.18em;
+  }
+
+  .bar {
+    width: 128px;
+  }
+}

@@ -1,5 +1,5 @@
 # Taste
-- Dislikes generic "AI slop" UI; wants interfaces redesigned using established design libraries and guidelines — specifically referenced ui.aceternity.com, vibrant.design, and Vercel's web design guidelines — and installed the `no-ai-slop` skill globally to enforce this. Confidence: 0.85
+- Dislikes generic "AI slop" UI; wants interfaces redesigned using established design libraries and guidelines — specifically referenced ui.aceternity.com, vibrant.design, Vercel's web design guidelines, and benjitaylor's published skills (e.g. `stageshow`) as the composition/craft authority for bento grids and motion — and installed the `no-ai-slop` skill globally to enforce this. Confidence: 0.85
 - Rejects "AI slop" color schemes: explicitly objects to rainbow / multi-hue gradient palettes and gradient-filled headlines, preferring a restrained, professional palette built on a single brand accent. Confidence: 0.8
 - When given a reference URL for a design, expects the implementation to closely mirror that reference's layout, typography, and visual language ("same design"), not a loose reinterpretation. Confidence: 0.6
 - Wants UI sections — hero, buttons, CTA band, footer, bento grid, charts/graphs — built as reusable shared components (and the Button/variant layer extended) rather than one-off per-page markup. Confidence: 0.65
@@ -16,3 +16,4 @@
 - When porting work between branches/worktrees, expects complete, exhaustive porting with nothing silently dropped ("without missing any of the file") and an explicit completeness check against every source folder. Confidence: 0.65
 - Wants project tool config committed with the repo — when the assistant stripped `.commandcode/` and taste files out of the commit as "personal noise", the user asked for them to be pushed too. Confidence: 0.6
 - Prefers pushing branches straight to the upstream repository with a provided access token (no fork-based PR flow) when the assistant's credentials lack write access. Confidence: 0.6
+- Requires everything built to be mobile-responsive as a baseline ("each thing should be mobile compatible also") — responsive breakpoints for every component/section are expected proactively, not as a follow-up fix. The scope is the whole app: when told a page needs mobile support, the user means every CRM page/workspace, not just the one just touched. Confidence: 0.8

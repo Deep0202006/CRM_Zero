@@ -1394,6 +1394,10 @@
 }
 
 @media (max-width: 620px) {
+  .bentoSection {
+    padding-inline: 16px;
+  }
+
   .ledgerLane {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px 12px;

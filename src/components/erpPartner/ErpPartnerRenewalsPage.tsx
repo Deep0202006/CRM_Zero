@@ -113,7 +113,7 @@ export function ErpPartnerRenewalsPage() {
           </button>
         ))}
       </div>
-      <section className="surface-panel overflow-hidden">
+      <section className="surface-panel overflow-x-auto">
         <div className="p-4">
           <select
             className="field-control"
