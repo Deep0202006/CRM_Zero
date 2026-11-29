@@ -349,7 +349,7 @@ export default function CallLogsPage() {
         eyebrow="Communication desk"
         icon={<PhoneCall size={18} />}
         title="Call activity"
-        description="Capture outcomes, schedule follow-ups, and keep a trustworthy history of every client conversation."
+        description="Record outcomes, schedule follow-ups, and review call history."
         actions={currentUser ? (
           <Button size="sm" variant="outline" onClick={() => exportCallLogs(currentUser.user_id, isAdmin)} icon={<Download size={14} />}>
             Export history
@@ -363,7 +363,7 @@ export default function CallLogsPage() {
         <MetricCard label="Clients reached" value={reachedClients} icon={<CheckCircle2 size={17} />} tone="success" note="Outcomes other than no response" />
       </div>
 
-      {callsToday > 0 && reachComposition && <AnalyticsBoundary><AnalyticsPanel eyebrow="Today’s genuine calls" title="Reach composition" description="Reached and no-response are an exact partition of genuine calls today. Follow-up remains a separate workflow signal." labelledBy="call-reach-composition"><div className="space-y-4"><div className="flex h-5 overflow-hidden rounded-full bg-[var(--viz-track)]" role="img" aria-label={reachComposition.map((item) => `${item.label} ${item.value}`).join(", ")}>{reachComposition.filter((item) => item.value > 0).map((item) => <span key={item.key} style={{ width: `${item.value / callsToday * 100}%`, background: item.color }} />)}</div><div className="grid gap-2 sm:grid-cols-2">{reachComposition.map((item) => <div key={item.key} className="flex items-center justify-between text-xs"><span className="flex items-center gap-2 text-[var(--text-secondary)]"><span className="h-2.5 w-2.5 rounded-full" style={{ background: item.color }} />{item.label}</span><strong className="tabular-nums">{item.value} · {Math.round(item.value / callsToday * 100)}%</strong></div>)}</div></div></AnalyticsPanel></AnalyticsBoundary>}
+      {callsToday > 0 && reachComposition && <AnalyticsBoundary><AnalyticsPanel eyebrow="Today’s genuine calls" title="Reach composition" description="Reached and no-response are an exact partition of genuine calls today. Follow-up remains a separate workflow signal." labelledBy="call-reach-composition"><div className="space-y-4"><div className="flex h-4 overflow-hidden rounded-[3px] bg-[var(--viz-track)]" role="img" aria-label={reachComposition.map((item) => `${item.label} ${item.value}`).join(", ")}>{reachComposition.filter((item) => item.value > 0).map((item) => <span key={item.key} style={{ width: `${item.value / callsToday * 100}%`, background: item.color }} />)}</div><div className="grid gap-2 sm:grid-cols-2">{reachComposition.map((item) => <div key={item.key} className="flex items-center justify-between text-[11.5px]"><span className="flex items-center gap-2 text-[var(--text-secondary)]"><span className="h-2 w-2 rounded-[2px]" style={{ background: item.color }} />{item.label}</span><strong className="tabular-nums">{item.value} · {Math.round(item.value / callsToday * 100)}%</strong></div>)}</div></div></AnalyticsPanel></AnalyticsBoundary>}
 
       {isAdmin && unknownAuditLike > 0 && <div className="alert-panel alert-panel--warning" role="alert"><AlertCircle size={16} /><span>{unknownAuditLike} unknown audit-like call outcome(s) require classification review.</span></div>}
       {historyNotice && <div className="alert-panel alert-panel--warning" role="status"><AlertCircle size={16} /><span>{historyNotice}</span></div>}
@@ -417,7 +417,7 @@ export default function CallLogsPage() {
             primaryNode: (
               <div>
                 <p className="text-[13px] font-semibold leading-snug text-[var(--text-primary)]">{getLeadDisplay(log)}</p>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">Agent · <span className="normal-case tracking-normal text-[var(--text-secondary)]">{getAgentDisplay(log.user_id)}</span></p>
+                <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--text-muted)]">Agent · <span className="normal-case tracking-normal text-[var(--text-secondary)]">{getAgentDisplay(log.user_id)}</span></p>
                 {log.notes && <p className="mt-2 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-2.5 text-[12px] leading-5 text-[var(--text-secondary)]">{log.notes}</p>}
               </div>
             ),

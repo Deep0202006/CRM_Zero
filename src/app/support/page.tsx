@@ -22,8 +22,6 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import excelUsers from "@/lib/excel_users.json";
 import { buildCanonicalClientOptions } from "@/lib/clientOptions";
 
-type QueryStatus = "Open" | "In Progress" | "Resolved";
-
 export default function SupportPage() {
   const { currentUser, hasDistSupport, hasRetSupport, isAdmin, hasSupport } = useAuth();
 
@@ -217,18 +215,21 @@ export default function SupportPage() {
                   const resolved = query.problem_status === "Resolved";
                   const statusVariant = resolved ? "success" : query.problem_status === "In Progress" ? "warning" : "danger";
                   return (
-                    <article key={query.query_id} className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-4 transition hover:border-[var(--border-default)] hover:shadow-[var(--shadow-raised)]">
+                    <article key={query.query_id} className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-4 transition-colors hover:border-[var(--border-strong)]">
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0">
-                          <p className="truncate text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">{query.client_name}</p>
-                          <p className="mt-2 text-[13px] font-semibold leading-5 text-[var(--text-primary)]">{query.client_problem}</p>
+                          <p className="truncate text-[11.5px] font-medium text-[var(--text-muted)]">{query.client_name}</p>
+                          <p className="mt-1.5 text-[13px] font-medium leading-5 text-[var(--text-primary)]">{query.client_problem}</p>
                         </div>
                         <Chip variant={statusVariant} size="sm" dot>{query.problem_status}</Chip>
                       </div>
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
-                        <span className="text-[11px] text-[var(--text-muted)]">Logged {new Date(query.created_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
+                        <span className="text-[11.5px] text-[var(--text-muted)]">Logged {new Date(query.created_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
                         {resolved ? (
-                          <Chip variant="success" size="sm"><CheckCircle2 size={11} /> Outcome recorded</Chip>
+                          <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[color-mix(in_srgb,var(--status-success)_24%,transparent)] bg-[var(--status-success-soft)] px-2 py-[3px] text-[10.5px] font-medium text-[var(--status-success)]">
+                            <CheckCircle2 size={11} className="shrink-0" aria-hidden="true" />
+                            Outcome recorded
+                          </span>
                         ) : (
                           <Button size="sm" variant="success" onClick={() => setResolveModalQuery(query)} icon={<CheckCircle2 size={13} />}>Resolve issue</Button>
                         )}
@@ -260,7 +261,7 @@ export default function SupportPage() {
             <legend className="field-label">Common outcomes</legend>
             <div className="flex flex-wrap gap-2">
               {QUICK_REPLIES.map((reply) => (
-                <button key={reply} type="button" onClick={() => setResolutionNotes(reply)} aria-pressed={resolutionNotes === reply} className={`min-h-8 rounded-[var(--radius-round)] border px-3 text-[11px] font-semibold transition ${resolutionNotes === reply ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]" : "border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--brand-500)]"}`}>
+                <button key={reply} type="button" onClick={() => setResolutionNotes(reply)} aria-pressed={resolutionNotes === reply} className={`h-8 rounded-[var(--radius-sm)] border px-2.5 text-[11.5px] font-medium transition ${resolutionNotes === reply ? "border-[var(--status-success)] bg-[var(--status-success-soft)] text-[var(--status-success)]" : "border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"}`}>
                   {reply}
                 </button>
               ))}

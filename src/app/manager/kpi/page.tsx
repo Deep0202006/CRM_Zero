@@ -27,7 +27,6 @@ import { Button } from "@/components/ui/Button";
 import { AnalyticsSkeleton } from "@/components/analytics/AnalyticsPanel";
 import { MetricCard } from "@/components/ui/MetricCard";
 
-const metricCardClass = "min-w-0 [&]:min-h-0 [&]:p-3 [&]:gap-1 [&_[data-slot=card-footer]]:mt-1 [&_[data-slot=card-footer]]:text-[10px] [&_[data-slot=card-footer]]:leading-3";
 const TeamSummaryCharts = dynamic(() => import("./TeamSummaryCharts"), { ssr: false, loading: () => <AnalyticsSkeleton label="Loading team intelligence" /> });
 const FunnelTab = dynamic(() => import("./FunnelTab"), { ssr: false, loading: () => <AnalyticsSkeleton label="Loading pipeline funnel" /> });
 const TeamHistory = dynamic(() => import("@/components/analytics/TeamHistory"), { ssr: false, loading: () => <AnalyticsSkeleton label="Loading retained history" /> });
@@ -209,33 +208,50 @@ export default function ManagerKpiPage() {
             </div>
           )}
 
-          <section aria-label="Today confirmed work" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {[["Calls today", totals.calls_made], ["Tasks completed", totals.tasks_completed], ["Mappings completed", totals.mappings_completed], ["Queries resolved", totals.queries_handled]].map(([label, value]) => <MetricCard key={label} label={String(label)} value={report ? Number(value).toLocaleString("en-IN") : "—"} note={label === "Tasks completed" ? "Includes targets" : report && !visibleReportMatchesDate ? `Retained ${report.target_date}` : "Confirmed today"} className={metricCardClass} />)}
+          <section aria-label="Today confirmed work" className="kpi-metric-grid">
+            {[["Calls today", totals.calls_made], ["Tasks completed", totals.tasks_completed], ["Mappings completed", totals.mappings_completed], ["Queries resolved", totals.queries_handled]].map(([label, value]) => <MetricCard key={label} label={String(label)} value={report ? Number(value).toLocaleString("en-IN") : "—"} note={label === "Tasks completed" ? "Includes targets" : report && !visibleReportMatchesDate ? `Retained ${report.target_date}` : "Confirmed today"} />)}
           </section>
-          <dl className="grid grid-cols-3 gap-3 text-xs">
-            <div><dt className="text-[var(--text-secondary)]">Team members</dt><dd className="font-semibold">{report ? totals.team_members.toLocaleString("en-IN") : "—"}</dd></div>
-            <div><dt className="text-[var(--text-secondary)]">Follow-up calls</dt><dd className="font-semibold">{report ? totals.followup_calls.toLocaleString("en-IN") : "—"}</dd></div>
-            <div><dt className="text-[var(--text-secondary)]">Unique completed work</dt><dd className="font-semibold">{report ? totals.total_completed_work.toLocaleString("en-IN") : "—"}</dd></div>
-          </dl>
-          {report && <p className="text-xs text-[var(--text-secondary)]">Confirmed report · {report.target_date} · Refreshed {formatActivityTime(report.generated_at)} IST{refreshing ? " · Refreshing…" : ""}</p>}
+
+          <section className="kpi-summary" aria-label="Report context">
+            <dl className="kpi-summary__stats">
+              <div>
+                <dt>Team members</dt>
+                <dd>{report ? totals.team_members.toLocaleString("en-IN") : "—"}</dd>
+              </div>
+              <div>
+                <dt>Follow-up calls</dt>
+                <dd>{report ? totals.followup_calls.toLocaleString("en-IN") : "—"}</dd>
+              </div>
+              <div>
+                <dt>Unique completed work</dt>
+                <dd>{report ? totals.total_completed_work.toLocaleString("en-IN") : "—"}</dd>
+              </div>
+            </dl>
+            {report && (
+              <p className="kpi-summary__stamp">
+                Confirmed report · {report.target_date} · Refreshed {formatActivityTime(report.generated_at)} IST
+                {refreshing ? " · Refreshing…" : ""}
+              </p>
+            )}
+          </section>
 
           {loading && <p role="status">Loading confirmed Team KPI data…</p>}
           {!visibleReportMatchesDate && report && <p role="status">This retained report is from {report.target_date}; refresh for Today.</p>}
           {report && <TeamSummaryCharts rows={rows} comparisonAvailable={!warning && !error && visibleReportMatchesDate} />}
           <div className="workspace-columns">
           <section className="data-table-shell" aria-labelledby="kpi-table-title">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-2">
-              <div>
-
-                <h2 id="kpi-table-title" data-workspace-register tabIndex={-1} className="mt-1 section-title">Team KPI register</h2>
+            <div className="kpi-register-head">
+              <div className="kpi-register-head__copy">
+                <h2 id="kpi-table-title" data-workspace-register tabIndex={-1} className="section-title">Team KPI register</h2>
                 {report && (
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  <p className="kpi-register-head__stamp">
                     Last refreshed {formatActivityTime(report.generated_at)} IST
                     {refreshing ? " · Refreshing…" : ""}
                   </p>
                 )}
               </div>
-              <label className="flex items-center gap-2 text-sm">Sort by
+              <label className="kpi-register-head__sort">
+                <span>Sort by</span>
                 <select className="field-control" value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}>
                   <option value="name">Name (A–Z)</option><option value="calls_made">Calls today (highest first)</option><option value="tasks_completed">Tasks completed (highest first)</option><option value="mappings_completed">Mappings completed (highest first)</option><option value="queries_handled">Queries resolved (highest first)</option>
                 </select>
@@ -290,8 +306,20 @@ export default function ManagerKpiPage() {
           {report && <EmployeeDetailSheet report={report} selectedId={selectedId} onClose={() => setSelectedId(null)} returnFocus={employeeTrigger} refreshing={refreshing} error={error} />}
           </div>
         <details className="workspace-disclosure"><summary>Daily count methodology</summary><p className="text-xs">Follow-up calls are a subset of Calls. Unique completed work counts linked call/task pairs once. Separate work-type counts can overlap and are not a productivity score.</p></details>
-        <Button variant="outline" aria-expanded={showComparison} onClick={() => setShowComparison((value) => !value)}>{showComparison ? "Hide" : "Show"} employee reference</Button>
-        {showComparison && report && <TeamKpiIntelligence rows={report.rows} comparison comparisonAvailable={!warning && !error && visibleReportMatchesDate} />}
+
+        <section className="kpi-reference" aria-label="Employee reference">
+          <div className="kpi-reference__head">
+            <div>
+              <h2 className="section-title">Employee reference</h2>
+              <p className="kpi-reference__copy">Per-employee values beside the team reference. Descriptive context, not a score or ranking.</p>
+            </div>
+            <Button variant="outline" size="sm" aria-expanded={showComparison} onClick={() => setShowComparison((value) => !value)}>
+              {showComparison ? "Hide reference" : "Show reference"}
+            </Button>
+          </div>
+          {showComparison && report && <TeamKpiIntelligence rows={report.rows} comparison comparisonAvailable={!warning && !error && visibleReportMatchesDate} />}
+          {showComparison && !report && <p className="kpi-reference__copy">A confirmed report is required before employee reference values can be shown.</p>}
+        </section>
         </TabsContent>
         <TabsContent value="Funnel">{activeTab === "Funnel" && isAdmin && currentUser && <FunnelTab key={currentUser.user_id} />}</TabsContent>
       </Tabs>

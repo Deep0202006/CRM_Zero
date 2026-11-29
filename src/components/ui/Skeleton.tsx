@@ -30,7 +30,7 @@ export function SkeletonCard() {
     <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-5 shadow-[var(--shadow-raised)]">
       <div className="flex items-center justify-between gap-4">
         <Skeleton variant="text" width="45%" height={18} />
-        <Skeleton variant="circular" width={32} height={32} />
+        <Skeleton variant="circular" width={28} height={28} />
       </div>
       <Skeleton variant="text" width="90%" height={12} />
       <Skeleton variant="text" width="66%" height={12} />

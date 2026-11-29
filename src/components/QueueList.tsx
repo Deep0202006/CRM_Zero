@@ -40,10 +40,10 @@ export function QueueList({
       <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--border-subtle)] px-5 py-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-[var(--radius-md)] bg-[var(--brand-50)] text-[var(--brand-700)]">{icon}</span>
-            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">{title}</h2>
+            <span className="grid h-6 w-6 place-items-center text-[var(--text-muted)]">{icon}</span>
+            <h2 className="text-[14.5px] font-medium tracking-[-0.02em] text-[var(--text-primary)]">{title}</h2>
           </div>
-          <p className="ml-10 mt-0.5 text-[10px] font-medium text-[var(--text-muted)]">
+          <p className="mt-0.5 text-[11px] font-medium text-[var(--text-muted)]">
             {countDescription ?? <>{items.length} {items.length === 1 ? "record" : "records"}</>}
           </p>
         </div>
@@ -60,7 +60,7 @@ export function QueueList({
             {items.map((item) => (
               <article
                 key={item.id}
-                className="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-3.5 transition-[border-color,background-color,transform] hover:-translate-y-px hover:border-[var(--brand-200)] hover:bg-[var(--surface-hover)]"
+                className="group rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] p-3.5 transition-[border-color,background-color] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">{item.primaryNode}</div>
@@ -69,7 +69,7 @@ export function QueueList({
                   </Chip>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2.5">
-                  <span className="text-[10px] font-medium text-[var(--text-muted)]">{item.timestamp}</span>
+                  <span className="text-[10.5px] font-medium text-[var(--text-muted)]">{item.timestamp}</span>
                   {item.actions && <div className="flex items-center gap-2">{item.actions}</div>}
                 </div>
               </article>

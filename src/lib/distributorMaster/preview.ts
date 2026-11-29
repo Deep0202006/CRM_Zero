@@ -247,10 +247,6 @@ export async function buildMasterImportPreview(
     throw new Error("Unsupported master workbook format.");
   const needsEmployees =
     workbook.distributors.length + workbook.receivables.length > 0;
-  const directory = needsEmployees
-    ? await listEligibleOperationalEmployees(service)
-    : { employees: [], error: null };
-  if (directory.error) throw directory.error;
   const allReferences = [
     ...new Set(
       [
@@ -260,16 +256,21 @@ export async function buildMasterImportPreview(
       ].map((row) => row.distributorReference),
     ),
   ];
-  const distributorAuthorities = await readMasterDistributorAuthorities(
-    service,
-    allReferences,
-  );
-  const erps = await resolveErpNames(
-    service,
-    workbook.distributors
-      .map((row) => row.erpName ?? "")
-      .filter((value) => value && value !== "[CLEAR]"),
-  );
+  // These three lookups depend only on the parsed workbook, so run them
+  // concurrently instead of chaining the round-trips.
+  const [directory, distributorAuthorities, erps] = await Promise.all([
+    needsEmployees
+      ? listEligibleOperationalEmployees(service)
+      : Promise.resolve({ employees: [], error: null }),
+    readMasterDistributorAuthorities(service, allReferences),
+    resolveErpNames(
+      service,
+      workbook.distributors
+        .map((row) => row.erpName ?? "")
+        .filter((value) => value && value !== "[CLEAR]"),
+    ),
+  ]);
+  if (directory.error) throw directory.error;
   const plannedDistributorRows = planMasterDistributorRows(
     operationId,
     workbook.distributors,

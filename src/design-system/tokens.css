@@ -1,101 +1,141 @@
 :root {
   color-scheme: light;
 
-  /* ZeroData brand: graphite + deep teal + mineral neutrals */
-  --surface-canvas: #f3f6f5;
-  --surface-canvas-strong: #e9efed;
+  /*
+   * ZeroData Signal — a monochrome instrument palette.
+   * Paper canvas, ink type, hairline rules, one vivid ultramarine signal.
+   * The black wordmark is the anchor; blue is used only for focus, links,
+   * active state, and data. Status colours stay semantic and distinct.
+   */
+
+  --ink: #111110;
+  --ink-hover: #2a2a27;
+  --paper: #ffffff;
+  --signal: #2447ff;
+  --signal-strong: #1b36db;
+  --signal-soft: #eef1ff;
+  --signal-contrast: #ffffff;
+  --button-primary: var(--ink);
+  --button-primary-hover: var(--ink-hover);
+  --grid-line: rgba(17, 17, 16, 0.055);
+
+  --surface-canvas: #f4f4ef;
+  --surface-canvas-strong: #ebebe4;
   --surface-primary: #ffffff;
-  --surface-secondary: #f6f8f7;
-  --surface-tertiary: #eef3f1;
+  --surface-secondary: #f7f7f2;
+  --surface-tertiary: #eeeeE7;
   --surface-elevated: #ffffff;
-  --surface-sidebar: #071a17;
-  --surface-sidebar-strong: #04110f;
-  --surface-sidebar-hover: #102925;
-  --surface-sidebar-active: #163a34;
-  --surface-hover: #f0f5f3;
-  --surface-selected: #e1f3ef;
-  --surface-disabled: #edf1f0;
-  --surface-overlay: rgba(4, 17, 15, 0.58);
-  --surface-topbar: rgba(255, 255, 255, 0.9);
-  --surface-brand-haze: rgba(15, 118, 110, 0.055);
-  --surface-brand-haze-medium: rgba(15, 118, 110, 0.09);
-  --surface-brand-haze-strong: rgba(15, 118, 110, 0.11);
-  --surface-inverse-grid: rgba(255, 255, 255, 0.045);
-  --surface-inverse-outline: rgba(255, 255, 255, 0.05);
-  --surface-inverse-mask: rgba(4, 17, 15, 0.18);
+  --surface-sidebar: #0b0b0c;
+  --surface-sidebar-strong: #050506;
+  --surface-sidebar-hover: #1a1a1c;
+  --surface-sidebar-active: #232326;
+  --surface-hover: #f1f1ea;
+  --surface-selected: #eaedff;
+  --surface-disabled: #eeeeea;
+  --surface-overlay: rgba(10, 10, 10, 0.55);
+  --surface-topbar: #fbfbf7;
+  --surface-brand-haze: rgba(36, 71, 255, 0.04);
+  --surface-brand-haze-medium: rgba(36, 71, 255, 0.06);
+  --surface-brand-haze-strong: rgba(36, 71, 255, 0.08);
+  --surface-inverse-grid: rgba(255, 255, 255, 0.05);
+  --surface-inverse-outline: rgba(255, 255, 255, 0.1);
+  --surface-inverse-mask: rgba(0, 0, 0, 0.2);
 
-  --text-primary: #13201d;
-  --text-secondary: #4e605b;
-  --text-muted: #596b64;
-  --text-disabled: #a5afac;
-  --text-inverse: #f5fbf9;
-  --text-inverse-muted: #9fb7b1;
+  --text-primary: #111110;
+  --text-secondary: #4a4a44;
+  --text-muted: #6c6c64;
+  --text-disabled: #a6a69c;
+  --text-inverse: #f7f7f2;
+  --text-inverse-muted: #a0a09a;
 
-  /* Login hero tokens remain fixed against the graphite brand surface. */
-  --login-panel: #0d2521;
-  --login-copy: #a7beb8;
-  --login-copy-strong: #bdd0cb;
-  --login-meta: #7fa29a;
-  --login-muted: #8fa9a2;
+  /* Login brand surface tokens. */
+  --login-panel: #0b0b0c;
+  --login-copy: #b9b9b1;
+  --login-copy-strong: #e8e8e0;
+  --login-meta: #8c8c84;
+  --login-muted: #77776f;
 
-  --border-subtle: #e3eae7;
-  --border-default: #d3ddd9;
-  --border-strong: #afbeb9;
-  --border-inverse: rgba(214, 244, 236, 0.12);
+  --border-subtle: #e6e6df;
+  --border-default: #d5d5cc;
+  --border-strong: #b4b4a9;
+  --border-inverse: rgba(255, 255, 255, 0.12);
 
-  --brand-50: #edf9f6;
-  --brand-100: #d8f2ec;
-  --brand-200: #b5e5db;
-  --brand-300: #80d0c1;
-  --brand-400: #45b6a5;
-  --brand-500: #0f766e;
-  --brand-600: #0b665f;
-  --brand-700: #09564f;
-  --brand-800: #084640;
-  --brand-900: #073a35;
+  /* Ultramarine ramp. 50 is the soft tint, 500 is the signal, 700 is text on tint. */
+  --brand-50: #eef1ff;
+  --brand-100: #dce2ff;
+  --brand-200: #b9c6ff;
+  --brand-300: #8fa3ff;
+  --brand-400: #5f7bff;
+  --brand-500: #2447ff;
+  --brand-600: #1b36db;
+  --brand-700: #1529b0;
+  --brand-800: #101f8a;
+  --brand-900: #0c1766;
   --brand-contrast: #ffffff;
-  --brand-glow: rgba(45, 212, 191, 0.18);
-  --brand-ring-soft: rgba(128, 208, 193, 0.11);
+  --brand-glow: rgba(36, 71, 255, 0.22);
+  --brand-ring-soft: rgba(36, 71, 255, 0.12);
 
-  --status-success: #167454;
-  --status-success-soft: #e8f6ef;
-  --status-warning: #9a5b0a;
-  --status-warning-soft: #fff4de;
-  --status-danger: #b83b45;
-  --status-danger-soft: #fcecee;
-  --status-info: #3268b5;
-  --status-info-soft: #eaf1fb;
-  --status-neutral: #62706c;
-  --status-neutral-soft: #edf1f0;
-  --status-pending: #7657a6;
-  --status-pending-soft: #f1ecf8;
+  --status-success: #0b7a4b;
+  --status-success-soft: #e6f5ec;
+  --status-warning: #95600a;
+  --status-warning-soft: #fff3db;
+  --status-danger: #be2f3b;
+  --status-danger-soft: #fce9ea;
+  --status-info: #1b36db;
+  --status-info-soft: #eef1ff;
+  --status-neutral: #5c5c55;
+  --status-neutral-soft: #f0f0eb;
+  --status-pending: #6746a6;
+  --status-pending-soft: #f2edfa;
 
-  --chart-1: #0f766e;
-  --chart-2: #2f7abf;
-  --chart-3: #8b67b5;
-  --chart-4: #b36a1e;
-  --chart-5: #5e756f;
+  --chart-1: #2447ff;
+  --chart-2: #3a3a38;
+  --chart-3: #95600a;
+  --chart-4: #0b7a4b;
+  --chart-5: #8c8c84;
+
+  /*
+   * Restrained accent layer. Ultramarine is the only brand accent; teal is a
+   * single supporting tone for data. No rainbow gradients — colour is a signal,
+   * not decoration.
+   */
+  --accent-aqua: #0f766e;
+  --accent-aqua-soft: #e6f3f1;
+  --accent-lilac: #2447ff;
+  --accent-lilac-soft: #eef1ff;
+  --accent-sun: #95600a;
+  --accent-sun-soft: #fff3db;
+  --accent-coral: #be2f3b;
+  --accent-coral-soft: #fce9ea;
+  --accent-mint: #0b7a4b;
+  --accent-mint-soft: #e6f5ec;
+
+  --gradient-signal: linear-gradient(120deg, var(--brand-500), var(--brand-600));
+  --gradient-aurora: linear-gradient(120deg, var(--brand-500), var(--brand-700));
+  --gradient-warm: linear-gradient(120deg, var(--brand-600), var(--brand-800));
+  --gradient-hairline: linear-gradient(90deg, transparent, var(--brand-400), transparent);
+  --gradient-haze: radial-gradient(120% 140% at 0% 0%, var(--surface-brand-haze-medium), transparent 62%);
 
   /* Visual intelligence semantics. These alias business-safe theme colours. */
-  --viz-primary: var(--brand-500);
-  --viz-secondary: var(--chart-3);
+  --viz-primary: var(--signal);
+  --viz-secondary: var(--chart-2);
   --viz-success: var(--status-success);
-  --viz-success-strong: #0f8a62;
+  --viz-success-strong: #0b8a55;
   --viz-warning: var(--status-warning);
   --viz-danger: var(--status-danger);
-  --viz-info: var(--status-info);
+  --viz-info: var(--signal);
   --viz-pending: var(--status-pending);
   --viz-muted: var(--status-neutral);
   --viz-grid: color-mix(in srgb, var(--border-default) 72%, transparent);
   --viz-track: color-mix(in srgb, var(--surface-tertiary) 88%, var(--border-subtle));
-  --viz-series-1: #0f766e;
-  --viz-series-2: #3268b5;
-  --viz-series-3: #8b67b5;
-  --viz-series-4: #b36a1e;
-  --viz-series-5: #167454;
-  --viz-series-6: #b83b45;
-  --viz-series-7: #5e756f;
-  --viz-series-8: #3f8c82;
+  --viz-series-1: #2447ff;
+  --viz-series-2: #3a3a38;
+  --viz-series-3: #95600a;
+  --viz-series-4: #0b7a4b;
+  --viz-series-5: #6746a6;
+  --viz-series-6: #be2f3b;
+  --viz-series-7: #6c6c64;
+  --viz-series-8: #5f7bff;
 
   --space-0: 0px;
   --space-1: 2px;
@@ -113,30 +153,30 @@
   --space-13: 80px;
   --space-14: 96px;
 
-  --radius-xs: 4px;
-  --radius-sm: 7px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
   --radius-round: 999px;
 
   --border-width-default: 1px;
   --border-width-focus: 2px;
 
-  --shadow-raised: 0 1px 2px rgba(8, 33, 29, 0.04), 0 8px 24px rgba(8, 33, 29, 0.035);
-  --shadow-control: 0 1px 1px rgba(8, 33, 29, 0.03);
-  --shadow-control-active: 0 1px 2px rgba(8, 33, 29, 0.09);
-  --shadow-card-hover: 0 12px 32px rgba(8, 33, 29, 0.08);
-  --shadow-popover: 0 18px 48px rgba(4, 21, 18, 0.16), 0 2px 8px rgba(4, 21, 18, 0.08);
-  --shadow-dialog: 0 28px 80px rgba(4, 21, 18, 0.26);
-  --shadow-brand: 0 14px 34px rgba(15, 118, 110, 0.2);
-  --shadow-login-card: 0 28px 80px rgba(0, 0, 0, 0.34);
+  --shadow-raised: 0 0 0 1px rgba(17, 17, 16, 0.02), 0 1px 2px rgba(17, 17, 16, 0.04), 0 4px 12px rgba(17, 17, 16, 0.03);
+  --shadow-control: 0 1px 1px rgba(17, 17, 16, 0.05);
+  --shadow-control-active: 0 1px 2px rgba(17, 17, 16, 0.1);
+  --shadow-card-hover: 0 0 0 1px rgba(17, 17, 16, 0.04), 0 8px 24px rgba(17, 17, 16, 0.08);
+  --shadow-popover: 0 12px 32px rgba(17, 17, 16, 0.12), 0 2px 6px rgba(17, 17, 16, 0.06);
+  --shadow-dialog: 0 24px 64px rgba(17, 17, 16, 0.2);
+  --shadow-brand: 0 1px 2px rgba(17, 17, 16, 0.12);
+  --shadow-login-card: 0 24px 64px rgba(0, 0, 0, 0.24);
 
   --motion-feedback: 120ms;
-  --motion-standard: 180ms;
-  --motion-overlay: 240ms;
-  --motion-emphasis: 320ms;
+  --motion-standard: 160ms;
+  --motion-overlay: 220ms;
+  --motion-emphasis: 280ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -152,89 +192,192 @@
   --z-toast: 90;
   --z-command: 100;
 
-  --sidebar-expanded: 264px;
-  --sidebar-collapsed: 76px;
-  --topbar-height: 64px;
-  --content-max: 1600px;
+  --sidebar-expanded: 248px;
+  --sidebar-collapsed: 68px;
+  --topbar-height: 58px;
+  --content-max: 1560px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --surface-canvas: #09110f;
-  --surface-canvas-strong: #0d1714;
-  --surface-primary: #111d1a;
-  --surface-secondary: #16231f;
-  --surface-tertiary: #1b2a26;
-  --surface-elevated: #182622;
-  --surface-sidebar: #040b09;
-  --surface-sidebar-strong: #020605;
-  --surface-sidebar-hover: #11231f;
-  --surface-sidebar-active: #17342e;
-  --surface-hover: #1b2b27;
-  --surface-selected: #143d36;
-  --surface-disabled: #1a2724;
-  --surface-overlay: rgba(0, 0, 0, 0.7);
-  --surface-topbar: rgba(17, 29, 26, 0.9);
-  --surface-brand-haze: rgba(66, 184, 164, 0.045);
-  --surface-brand-haze-medium: rgba(66, 184, 164, 0.075);
-  --surface-brand-haze-strong: rgba(66, 184, 164, 0.1);
+
+  --ink: #f2f2ed;
+  --ink-hover: #dcdcd4;
+  --paper: #0b0b0c;
+  --signal: #6d86ff;
+  --signal-strong: #8fa3ff;
+  --signal-soft: #141b46;
+  --signal-contrast: #0a0a0b;
+  --button-primary: #f2f2ed;
+  --button-primary-hover: #dcdcd4;
+  --grid-line: rgba(255, 255, 255, 0.055);
+
+  --surface-canvas: #090909;
+  --surface-canvas-strong: #0e0e0f;
+  --surface-primary: #121213;
+  --surface-secondary: #17171a;
+  --surface-tertiary: #1e1e21;
+  --surface-elevated: #1a1a1c;
+  --surface-sidebar: #050506;
+  --surface-sidebar-strong: #000000;
+  --surface-sidebar-hover: #1a1a1c;
+  --surface-sidebar-active: #232326;
+  --surface-hover: #202024;
+  --surface-selected: #1b2350;
+  --surface-disabled: #1c1c1f;
+  --surface-overlay: rgba(0, 0, 0, 0.72);
+  --surface-topbar: #0e0e0f;
+  --surface-brand-haze: rgba(109, 134, 255, 0.05);
+  --surface-brand-haze-medium: rgba(109, 134, 255, 0.08);
+  --surface-brand-haze-strong: rgba(109, 134, 255, 0.1);
   --surface-inverse-grid: rgba(255, 255, 255, 0.04);
-  --surface-inverse-outline: rgba(255, 255, 255, 0.055);
+  --surface-inverse-outline: rgba(255, 255, 255, 0.08);
   --surface-inverse-mask: rgba(0, 0, 0, 0.24);
 
-  --text-primary: #eef7f4;
-  --text-secondary: #bdccc7;
-  --text-muted: #8fa19b;
-  --text-disabled: #60716c;
-  --text-inverse: #f5fbf9;
-  --text-inverse-muted: #89a39b;
+  --text-primary: #f2f2ed;
+  --text-secondary: #b6b6ae;
+  --text-muted: #8a8a83;
+  --text-disabled: #5e5e58;
+  --text-inverse: #f7f7f2;
+  --text-inverse-muted: #a0a09a;
 
-  --border-subtle: #21312d;
-  --border-default: #2d413b;
-  --border-strong: #49615a;
-  --border-inverse: rgba(222, 255, 246, 0.12);
+  --border-subtle: #26262a;
+  --border-default: #34343a;
+  --border-strong: #4a4a52;
+  --border-inverse: rgba(255, 255, 255, 0.12);
 
-  --brand-50: #102c27;
-  --brand-100: #143b34;
-  --brand-200: #195046;
-  --brand-300: #247364;
-  --brand-400: #2fa08c;
-  --brand-500: #42b8a4;
-  --brand-600: #35a08f;
-  --brand-700: #2a8879;
-  --brand-800: #236f64;
-  --brand-900: #1d5d54;
-  --brand-contrast: #061411;
-  --brand-glow: rgba(66, 184, 164, 0.18);
-  --brand-ring-soft: rgba(66, 184, 164, 0.14);
+  --brand-50: #10142e;
+  --brand-100: #151b45;
+  --brand-200: #1d2769;
+  --brand-300: #2a3aa0;
+  --brand-400: #3b54e6;
+  --brand-500: #6d86ff;
+  --brand-600: #8fa3ff;
+  --brand-700: #b9c6ff;
+  --brand-800: #dce2ff;
+  --brand-900: #eef1ff;
+  --brand-contrast: #0a0a0b;
+  --brand-glow: rgba(109, 134, 255, 0.24);
+  --brand-ring-soft: rgba(109, 134, 255, 0.16);
 
-  --status-success: #55bd8e;
-  --status-success-soft: #143426;
-  --status-warning: #e0a34e;
-  --status-warning-soft: #392b15;
-  --status-danger: #ec7b83;
-  --status-danger-soft: #3b1c20;
-  --status-info: #78a7e6;
-  --status-info-soft: #172a44;
-  --status-neutral: #a3b1ad;
-  --status-neutral-soft: #26332f;
-  --status-pending: #b59ad8;
-  --status-pending-soft: #2d2340;
+  --status-success: #5bc98d;
+  --status-success-soft: #122a1d;
+  --status-warning: #e0a64e;
+  --status-warning-soft: #36280f;
+  --status-danger: #ef8088;
+  --status-danger-soft: #3a1c1f;
+  --status-info: #8fa3ff;
+  --status-info-soft: #141b46;
+  --status-neutral: #a3a39b;
+  --status-neutral-soft: #242427;
+  --status-pending: #b79bde;
+  --status-pending-soft: #281f3b;
 
-  --viz-success-strong: #70d3a6;
-  --viz-series-1: #42b8a4;
-  --viz-series-2: #78a7e6;
-  --viz-series-3: #b59ad8;
-  --viz-series-4: #e0a34e;
-  --viz-series-5: #55bd8e;
-  --viz-series-6: #ec7b83;
-  --viz-series-7: #a3b1ad;
-  --viz-series-8: #6fc5b5;
+  --chart-1: #6d86ff;
+  --chart-2: #d4d4cc;
+  --chart-3: #e0a64e;
+  --chart-4: #5bc98d;
+  --chart-5: #8a8a83;
 
-  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.22), 0 10px 28px rgba(0, 0, 0, 0.16);
-  --shadow-control: 0 1px 1px rgba(0, 0, 0, 0.22);
-  --shadow-control-active: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.24);
-  --shadow-popover: 0 20px 54px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-dialog: 0 30px 90px rgba(0, 0, 0, 0.58);
+  --accent-aqua: #2dd4bf;
+  --accent-aqua-soft: #0f2b28;
+  --accent-lilac: #6d86ff;
+  --accent-lilac-soft: #141b46;
+  --accent-sun: #e0a64e;
+  --accent-sun-soft: #36280f;
+  --accent-coral: #ef8088;
+  --accent-coral-soft: #3a1c1f;
+  --accent-mint: #5bc98d;
+  --accent-mint-soft: #122a1d;
+
+  --gradient-signal: linear-gradient(120deg, var(--brand-500), var(--brand-700));
+  --gradient-aurora: linear-gradient(120deg, var(--brand-500), var(--brand-700));
+  --gradient-warm: linear-gradient(120deg, var(--brand-600), var(--brand-900));
+  --gradient-hairline: linear-gradient(90deg, transparent, var(--brand-400), transparent);
+  --gradient-haze: radial-gradient(120% 140% at 0% 0%, var(--surface-brand-haze-medium), transparent 62%);
+
+  --viz-primary: var(--signal);
+  --viz-secondary: var(--chart-2);
+  --viz-success: var(--status-success);
+  --viz-success-strong: #70d8a0;
+  --viz-warning: var(--status-warning);
+  --viz-danger: var(--status-danger);
+  --viz-info: var(--signal);
+  --viz-pending: var(--status-pending);
+  --viz-muted: var(--status-neutral);
+  --viz-grid: color-mix(in srgb, var(--border-default) 72%, transparent);
+  --viz-track: color-mix(in srgb, var(--surface-tertiary) 88%, var(--border-subtle));
+  --viz-series-1: #6d86ff;
+  --viz-series-2: #d4d4cc;
+  --viz-series-3: #e0a64e;
+  --viz-series-4: #5bc98d;
+  --viz-series-5: #b79bde;
+  --viz-series-6: #ef8088;
+  --viz-series-7: #8a8a83;
+  --viz-series-8: #8fa3ff;
+
+  --shadow-raised: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 14px rgba(0, 0, 0, 0.22);
+  --shadow-control: 0 1px 1px rgba(0, 0, 0, 0.28);
+  --shadow-control-active: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.3);
+  --shadow-popover: 0 16px 44px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-dialog: 0 28px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Vibrant editorial layer ────────────────────────────────────────────────
+   Shared accents for the public landing surface, workspace chrome and data
+   visuals. These extend the graphite/teal brand instead of replacing it, so a
+   single variable swap keeps both the marketing page and the CRM coherent. */
+
+:root {
+  --radius-full: 999px;
+
+  --accent-mint: #5fe3c0;
+  --accent-aqua: #22c3e6;
+  --accent-lilac: #b9a7ff;
+  --accent-sun: #ffc25c;
+  --accent-coral: #ff8a7a;
+
+  --gradient-brand: linear-gradient(120deg, #0f766e 0%, #12a594 46%, #22c3e6 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(34, 195, 230, 0.08));
+  --gradient-signal: linear-gradient(92deg, var(--brand-500), var(--accent-aqua));
+  --gradient-spotlight: radial-gradient(120% 120% at 12% 0%, rgba(95, 227, 192, 0.5), transparent 55%),
+    radial-gradient(110% 110% at 92% 8%, rgba(185, 167, 255, 0.42), transparent 52%),
+    radial-gradient(120% 120% at 60% 100%, rgba(34, 195, 230, 0.34), transparent 60%);
+
+  --ring-vibrant: 0 0 0 1px color-mix(in srgb, var(--brand-400) 46%, transparent),
+    0 18px 48px -18px color-mix(in srgb, var(--brand-500) 60%, transparent);
+
+  /* Marketing surface palette — the landing page keeps its own paper so the
+     authenticated product canvas never shifts underneath operators. */
+  --marketing-paper: #f3f6f5;
+  --marketing-paper-strong: #e7eeeb;
+  --marketing-ink: #071513;
+  --marketing-ink-soft: #0e2420;
+  --marketing-copy: #46574f;
+  --marketing-line: rgba(7, 21, 19, 0.1);
+  --marketing-card: #ffffff;
+  --marketing-card-muted: #eef4f1;
+  --marketing-ink-contrast: #eafff8;
+  --marketing-ink-copy: #9db6ae;
+  --marketing-ink-line: rgba(233, 255, 248, 0.12);
+}
+
+[data-theme="dark"] {
+  --gradient-brand-soft: linear-gradient(135deg, rgba(66, 184, 164, 0.16), rgba(34, 195, 230, 0.1));
+  --accent-mint: #6ff0cc;
+  --accent-aqua: #45cfe9;
+  --accent-lilac: #c7b8ff;
+
+  --marketing-paper: #070f0d;
+  --marketing-paper-strong: #0b1714;
+  --marketing-ink: #0f1f1b;
+  --marketing-ink-soft: #142722;
+  --marketing-copy: #a9bdb6;
+  --marketing-line: rgba(233, 255, 248, 0.1);
+  --marketing-card: #101d19;
+  --marketing-card-muted: #142420;
+  --marketing-ink-contrast: #eafff8;
+  --marketing-ink-copy: #9db6ae;
+  --marketing-ink-line: rgba(233, 255, 248, 0.12);
 }

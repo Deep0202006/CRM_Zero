@@ -224,10 +224,10 @@ export default function AttendancePage() {
     return (
       <div className="app-page">
         <PageHeader eyebrow="Attendance" icon={confirmed ? <CheckCircle size={18} /> : <Clock size={18} />} title={confirmed ? "Attendance confirmed" : confirmationState === "review_required" ? "Attendance needs review" : "Attendance awaiting confirmation"} description={formattedDate} />
-        <section className="mx-auto w-full max-w-xl overflow-hidden rounded-[var(--radius-xl)] border border-[var(--status-success)]/20 bg-[var(--surface-primary)] shadow-[var(--shadow-raised)]">
-          <div className="bg-[var(--status-success-soft)] px-6 py-8 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--surface-primary)] text-[var(--status-success)] shadow-[var(--shadow-raised)]"><CheckCircle size={28} /></span>
-            <h2 className="mt-4 text-xl font-semibold">{confirmed ? "You are clocked in" : "Your attendance is retained"}</h2>
+        <section className="mx-auto w-full max-w-xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
+          <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-6 py-8 text-center">
+            <span className="mx-auto grid h-12 w-12 place-items-center text-[var(--status-success)]"><CheckCircle size={26} /></span>
+            <h2 className="mt-3 text-xl font-semibold">{confirmed ? "You are clocked in" : "Your attendance is retained"}</h2>
             <p className="mt-1 text-[13px] text-[var(--text-secondary)]">Recorded at {new Date(todayRecord.clock_in).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>
           </div>
           <div className="space-y-5 p-6">
@@ -235,10 +235,10 @@ export default function AttendancePage() {
               {capturedImage ? (
                 <img src={capturedImage} alt="Attendance verification selfie" className="h-16 w-16 rounded-[var(--radius-lg)] object-cover" />
               ) : (
-                <span className="grid h-16 w-16 place-items-center rounded-[var(--radius-lg)] bg-[var(--brand-100)] text-sm font-bold text-[var(--brand-800)]">{currentUser?.name?.slice(0, 2).toUpperCase() || "ZD"}</span>
+                <span className="grid h-16 w-16 place-items-center rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] text-sm font-semibold text-[var(--text-primary)]">{currentUser?.name?.slice(0, 2).toUpperCase() || "ZD"}</span>
               )}
               <div className="min-w-0">
-                <p className="truncate text-[14px] font-semibold text-[var(--text-primary)]">{currentUser?.name}</p>
+                <p className="truncate text-[14px] font-medium text-[var(--text-primary)]">{currentUser?.name}</p>
                 <p className="mt-1 text-[12px] text-[var(--text-muted)]">{confirmed ? (requiresFieldEvidence ? "Field attendance verified with selfie" : "Office attendance recorded") : confirmationState === "review_required" ? "Server review is required; automatic retry has stopped" : "The durable queue will retry with bounded backoff"}</p>
               </div>
             </div>
@@ -261,8 +261,8 @@ export default function AttendancePage() {
             </div>
             <div className="space-y-5 p-5 sm:p-6">
               <div className="flex items-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-4">
-                <span className="grid h-11 w-11 place-items-center rounded-[var(--radius-md)] bg-[var(--brand-100)] text-[12px] font-bold text-[var(--brand-800)]">{currentUser?.name?.slice(0, 2).toUpperCase() || "ZD"}</span>
-                <div><p className="text-[14px] font-semibold">{currentUser?.name}</p><p className="mt-1 text-[11px] text-[var(--text-muted)]">Office team member</p></div>
+                <span className="grid h-10 w-10 place-items-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] text-[12px] font-semibold text-[var(--text-primary)]">{currentUser?.name?.slice(0, 2).toUpperCase() || "ZD"}</span>
+                <div><p className="text-[14px] font-medium">{currentUser?.name}</p><p className="mt-1 text-[11.5px] text-[var(--text-muted)]">Office team member</p></div>
               </div>
               {errorMsg && <div className="alert-panel alert-panel--danger" role="alert"><AlertCircle size={16} className="mt-0.5 shrink-0" /><span>{errorMsg}</span></div>}
               <Button onClick={handleClockIn} isLoading={isLoading} className="w-full" icon={<LogIn size={16} />}>Clock in now</Button>
@@ -272,7 +272,7 @@ export default function AttendancePage() {
             <p className="section-kicker">What is recorded</p>
             <div className="mt-4 space-y-4">
               {["Your account identity", "Exact clock-in timestamp", "Current workday date"].map((item, index) => (
-                <div key={item} className="flex gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-[var(--brand-50)] text-[10px] font-bold text-[var(--brand-700)]">0{index + 1}</span><p className="pt-1 text-[12px] leading-5 text-[var(--text-secondary)]">{item}</p></div>
+                <div key={item} className="flex gap-3"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[10px] font-medium text-[var(--text-muted)]">0{index + 1}</span><p className="pt-1 text-[12px] leading-5 text-[var(--text-secondary)]">{item}</p></div>
               ))}
             </div>
           </aside>
@@ -284,16 +284,16 @@ export default function AttendancePage() {
   return (
     <div className="app-page">
       <PageHeader eyebrow="Attendance" icon={<Camera size={18} />} title="Selfie clock-in" description={`${formattedDate} · Centre your face in the guide and capture a clear verification image.`} />
-      <section className="mx-auto w-full max-w-2xl overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--surface-primary)] shadow-[var(--shadow-raised)]">
+      <section className="mx-auto w-full max-w-2xl overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-primary)]">
         <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-3"><div><p className="section-kicker">Field verification</p><h2 className="mt-1 section-title">Camera preview</h2></div><span className={`inline-flex items-center gap-2 text-[11px] font-semibold ${streamActive ? "text-[var(--status-success)]" : "text-[var(--status-warning)]"}`}><span className={`h-2 w-2 rounded-full ${streamActive ? "bg-[var(--status-success)]" : "bg-[var(--status-warning)]"}`} />{streamActive ? "Camera ready" : "Connecting camera"}</span></div>
+          <div className="flex items-center justify-between gap-3"><div><p className="section-kicker">Field verification</p><h2 className="mt-1 section-title">Camera preview</h2></div><span className={`inline-flex items-center gap-2 text-[11.5px] font-medium ${streamActive ? "text-[var(--status-success)]" : "text-[var(--status-warning)]"}`}><span className={`h-1.5 w-1.5 rounded-full ${streamActive ? "bg-[var(--status-success)]" : "bg-[var(--status-warning)]"}`} />{streamActive ? "Camera ready" : "Connecting camera"}</span></div>
         </div>
         <div className="space-y-5 p-5 sm:p-6">
-          <div className="relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden rounded-[var(--radius-xl)] bg-[var(--surface-sidebar)] shadow-[inset_0_0_0_1px_var(--surface-inverse-outline)]">
+          <div className="relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--surface-sidebar)]">
             <video ref={videoRef} autoPlay playsInline muted className="h-full w-full object-cover" />
-            {!streamActive && <div className="absolute inset-0 grid place-items-center text-[12px] font-semibold text-white/60">Requesting camera access…</div>}
+            {!streamActive && <div className="absolute inset-0 grid place-items-center text-[12px] font-medium text-white/60">Requesting camera access…</div>}
             <div className="pointer-events-none absolute inset-0 grid place-items-center"><div className="h-[62%] w-[62%] rounded-[45%] border border-dashed border-white/55 shadow-[0_0_0_999px_var(--surface-inverse-mask)]" /></div>
-            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/35 px-3 py-1.5 text-[10px] font-medium text-white/85 backdrop-blur">Keep your face inside the frame</div>
+            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-[var(--radius-sm)] bg-black/45 px-2.5 py-1.5 text-[11px] font-medium text-white/90">Keep your face inside the frame</div>
           </div>
           <canvas ref={canvasRef} className="hidden" />
           {errorMsg && <div className="alert-panel alert-panel--danger" role="alert"><AlertCircle size={16} className="mt-0.5 shrink-0" /><span>{errorMsg}</span></div>}

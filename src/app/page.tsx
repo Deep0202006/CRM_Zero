@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { MetricCard } from "@/components/ui/MetricCard";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { StageMeter } from "@/components/vibrant/Sections";
 
 interface ActivityItem {
   id: string;
@@ -44,6 +45,7 @@ export default function HomePage() {
   const [activeUsersCount, setActiveUsersCount] = useState(0);
   const [recentActivities, setRecentActivities] = useState<ActivityItem[]>([]);
   const [mappedTasksCount, setMappedTasksCount] = useState(0);
+  const [stageCounts, setStageCounts] = useState({ registration: 0, installation: 0, payment: 0 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -75,6 +77,11 @@ export default function HomePage() {
           ["Registration", "Installation", "Payment"].includes(lead.status)
         ).length;
         setConversionRate(leads.length ? Number(((convertedLeads / leads.length) * 100).toFixed(1)) : 0);
+        setStageCounts({
+          registration: leads.filter((lead) => lead.status === "Registration").length,
+          installation: leads.filter((lead) => lead.status === "Installation").length,
+          payment: leads.filter((lead) => lead.status === "Payment").length,
+        });
         setPendingQueries(queries.filter((query) => query.problem_status !== "Resolved").length);
         setActiveUsersCount(users.filter((user) => user.is_active !== 0).length);
 
@@ -153,20 +160,29 @@ export default function HomePage() {
   }, []);
 
   const activityMeta = {
-    lead: { icon: <TrendingUp size={15} />, tone: "bg-[var(--brand-50)] text-[var(--brand-700)]" },
-    query: { icon: <Headphones size={15} />, tone: "bg-[var(--status-info-soft)] text-[var(--status-info)]" },
-    call: { icon: <PhoneCall size={15} />, tone: "bg-[var(--status-warning-soft)] text-[var(--status-warning)]" },
+    lead: { icon: <TrendingUp size={15} />, tone: "text-[var(--signal)]" },
+    query: { icon: <Headphones size={15} />, tone: "text-[var(--status-info)]" },
+    call: { icon: <PhoneCall size={15} />, tone: "text-[var(--status-warning)]" },
   } as const;
+
+  const stageSignals = useMemo(() => {
+    const peak = Math.max(stageCounts.registration, stageCounts.installation, stageCounts.payment, 1);
+    return [
+      { key: "registration", label: "Registered", value: stageCounts.registration, pct: Math.round((stageCounts.registration / peak) * 100), color: "var(--brand-500)" },
+      { key: "installation", label: "Installed", value: stageCounts.installation, pct: Math.round((stageCounts.installation / peak) * 100), color: "var(--accent-aqua)" },
+      { key: "payment", label: "Paid", value: stageCounts.payment, pct: Math.round((stageCounts.payment / peak) * 100), color: "var(--accent-lilac)" },
+    ];
+  }, [stageCounts]);
 
   return (
     <DashboardPageTemplate
       headerTitle={`${greeting}, ${currentUser?.name?.split(" ")[0] || "team"}.`}
-      headerSubtitle="A decision-first view of today’s pipeline, service workload, team activity, and operational priorities."
-      headerEyebrow="ZeroData operations"
-      headerIcon={<BarChart3 size={16} />}
+      headerSubtitle="Today’s pipeline, support queue, and team activity."
+      headerEyebrow="Operations overview"
+      headerIcon={<BarChart3 size={14} />}
       primaryAction={
         <Link href="/my-day">
-          <Button trailingIcon={<ArrowRight size={15} />}>Open My Day</Button>
+          <Button variant="gradient" trailingIcon={<ArrowRight size={15} />}>Open My Day</Button>
         </Link>
       }
       headerMeta={
@@ -179,14 +195,12 @@ export default function HomePage() {
       }
       attentionQueue={
         pendingQueries > 0 ? (
-          <div className="flex flex-col gap-4 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--status-warning)]/20 bg-[linear-gradient(110deg,var(--status-warning-soft),var(--surface-primary))] p-5 shadow-[var(--shadow-raised)] sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radius-md)] bg-[var(--surface-primary)] text-[var(--status-warning)] shadow-sm">
-                <MessageSquare size={18} />
-              </span>
+          <div className="flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] border-l-2 border-l-[var(--status-warning)] bg-[var(--surface-primary)] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <MessageSquare size={17} className="mt-0.5 shrink-0 text-[var(--status-warning)]" aria-hidden="true" />
               <div>
-                <p className="text-[13px] font-semibold text-[var(--text-primary)]">Client support needs attention</p>
-                <p className="mt-1 text-[12px] leading-5 text-[var(--text-muted)]">{pendingQueries} unresolved {pendingQueries === 1 ? "request is" : "requests are"} waiting in the service queue.</p>
+                <p className="text-[13px] font-medium text-[var(--text-primary)]">Client support needs attention</p>
+                <p className="mt-0.5 text-[12px] leading-5 text-[var(--text-muted)]">{pendingQueries} unresolved {pendingQueries === 1 ? "request is" : "requests are"} waiting in the service queue.</p>
               </div>
             </div>
             {hasSupport && (
@@ -194,29 +208,32 @@ export default function HomePage() {
             )}
           </div>
         ) : (
-          <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--status-success)]/20 bg-[var(--status-success-soft)] p-4">
-            <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-[var(--surface-primary)] text-[var(--status-success)]"><CheckCircle2 size={17} /></span>
-            <div><p className="text-[13px] font-semibold text-[var(--text-primary)]">No urgent service blockers</p><p className="mt-0.5 text-[11px] text-[var(--text-muted)]">The current support queue has no unresolved client requests.</p></div>
+          <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] border-l-2 border-l-[var(--status-success)] bg-[var(--surface-primary)] p-4">
+            <CheckCircle2 size={17} className="shrink-0 text-[var(--status-success)]" aria-hidden="true" />
+            <div>
+              <p className="text-[13px] font-medium text-[var(--text-primary)]">No urgent service blockers</p>
+              <p className="mt-0.5 text-[12px] text-[var(--text-muted)]">The support queue has no unresolved client requests.</p>
+            </div>
           </div>
         )
       }
       kpis={
         <div className="metric-grid">
-          <MetricCard label="Managed leads" value={loading ? "—" : totalLeads} icon={<Users size={17} />} note="Across retailer and distributor onboarding" />
-          <MetricCard label="Conversion" value={loading ? "—" : `${conversionRate}%`} icon={<TrendingUp size={17} />} note="Leads at registration, installation, or payment" tone="success" trend={conversionRate >= 50 ? "Healthy" : "Build momentum"} />
-          <MetricCard label="Open queries" value={loading ? "—" : pendingQueries} icon={<MessageSquare size={17} />} note="Client requests not yet marked resolved" tone={pendingQueries > 0 ? "warning" : "success"} />
-          <MetricCard label="Active team" value={loading ? "—" : activeUsersCount} icon={<ShieldCheck size={17} />} note="Users currently enabled in the workspace" tone="info" />
+          <MetricCard label="Managed leads" value={loading ? "—" : totalLeads} icon={<Users size={16} />} note="Retailer and distributor onboarding" tone="neutral" ready={!loading} />
+          <MetricCard label="Conversion" value={loading ? "—" : `${conversionRate}%`} icon={<TrendingUp size={16} />} note="Leads at registration, installation, or payment" tone="success" ready={!loading} trend={conversionRate >= 50 ? "Healthy" : "Build momentum"} />
+          <MetricCard label="Open queries" value={loading ? "—" : pendingQueries} icon={<MessageSquare size={16} />} note="Client requests not yet resolved" tone={pendingQueries > 0 ? "warning" : "success"} ready={!loading} />
+          <MetricCard label="Active team" value={loading ? "—" : activeUsersCount} icon={<ShieldCheck size={16} />} note="Enabled users in the workspace" tone="info" ready={!loading} />
         </div>
       }
       mainContent={
         <>
           <Card className="overflow-hidden p-0">
-            <CardHeader className="mb-0 border-b border-[var(--border-subtle)] px-5 py-4">
+            <CardHeader className="mb-0 border-b border-[var(--border-subtle)] px-5 py-3.5">
               <div>
-                <CardTitle className="flex items-center gap-2"><Activity size={17} className="text-[var(--brand-600)]" /> Recent operational activity</CardTitle>
-                <p className="mt-1 text-[11px] text-[var(--text-muted)]">The latest changes across leads, calls, and support.</p>
+                <CardTitle className="flex items-center gap-2"><Activity size={15} className="text-[var(--text-muted)]" aria-hidden="true" /> Recent activity</CardTitle>
+                <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">Latest changes across leads, calls, and support.</p>
               </div>
-              <Chip variant="success" size="sm" dot>Live workspace</Chip>
+              <Chip variant="success" size="sm" dot>Live</Chip>
             </CardHeader>
             <CardContent>
               {recentActivities.length ? (
@@ -224,38 +241,75 @@ export default function HomePage() {
                   {recentActivities.map((activity, index) => {
                     const meta = activityMeta[activity.type];
                     return (
-                      <div key={activity.id} className={`group flex items-center gap-3 px-5 py-4 transition hover:bg-[var(--surface-hover)] ${index ? "border-t border-[var(--border-subtle)]" : ""}`}>
-                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] ${meta.tone}`}>{meta.icon}</span>
+                      <div key={activity.id} className={`activity-row flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[var(--surface-hover)] ${index ? "border-t border-[var(--border-subtle)]" : ""}`}>
+                        <span className={`shrink-0 ${meta.tone}`} aria-hidden="true">{meta.icon}</span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[13px] font-semibold text-[var(--text-primary)]">{activity.title}</p>
-                          <p className="mt-0.5 truncate text-[11px] text-[var(--text-muted)]">{activity.detail} · {activity.time}</p>
+                          <p className="truncate text-[13px] font-medium text-[var(--text-primary)]">{activity.title}</p>
+                          <p className="mt-0.5 truncate text-[11.5px] text-[var(--text-muted)]">{activity.detail} · {activity.time}</p>
                         </div>
                         <Chip variant="neutral" size="sm">{activity.status}</Chip>
+                        <ArrowRight size={14} className="activity-chevron shrink-0 text-[var(--text-disabled)]" aria-hidden="true" />
                       </div>
                     );
                   })}
                 </div>
               ) : (
-                <div className="p-5"><EmptyState title="No recent activity" description="New calls, lead updates, and support activity will appear here." className="border-0" /></div>
+                <div className="p-5"><EmptyState title="No recent activity" description="New calls, lead updates, and support activity will appear here." className="border-0 bg-transparent" /></div>
               )}
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader>
-              <div><CardTitle>Pipeline health</CardTitle><p className="mt-1 text-[11px] text-[var(--text-muted)]">A compact read on current conversion momentum.</p></div>
-              {hasOnboarding && <Link href="/onboarding" className="text-[11px] font-semibold text-[var(--brand-600)] hover:text-[var(--brand-700)]">Open pipeline →</Link>}
-            </CardHeader>
-            <div className="grid gap-5 md:grid-cols-[1fr_220px] md:items-center">
+            <CardHeader className="mb-0">
               <div>
-                <div className="flex items-end justify-between gap-4"><span className="text-[32px] font-semibold tracking-[-0.05em] text-[var(--text-primary)]">{conversionRate}%</span><span className="text-[11px] font-medium text-[var(--text-muted)]">Current conversion</span></div>
-                <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[var(--surface-tertiary)]"><div className="h-full rounded-full bg-[var(--brand-500)] transition-[width] duration-500" style={{ width: `${Math.min(conversionRate, 100)}%` }} /></div>
-                <div className="mt-4 flex flex-wrap gap-2"><Chip variant="brand" size="sm">{totalLeads} total leads</Chip><Chip variant="neutral" size="sm">{mappedTasksCount} mapped today</Chip></div>
+                <CardTitle>Pipeline health</CardTitle>
+                <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">Current conversion across active leads.</p>
               </div>
-              <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-4">
-                <p className="section-kicker">Focus signal</p>
-                <p className="mt-3 text-[13px] font-semibold text-[var(--text-primary)]">{conversionRate >= 50 ? "Protect conversion quality" : "Increase stage movement"}</p>
-                <p className="mt-1 text-[11px] leading-5 text-[var(--text-muted)]">{conversionRate >= 50 ? "Keep next actions current and resolve blockers quickly." : "Prioritise contacted and interested leads with overdue follow-ups."}</p>
+              {hasOnboarding && <Link href="/onboarding" className="text-[11.5px] font-medium text-[var(--signal-strong)] hover:underline">View pipeline</Link>}
+            </CardHeader>
+            <div className="mt-4 grid gap-5 md:grid-cols-[1fr_210px] md:items-center">
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="gradient-text text-[32px] font-bold tabular-nums leading-none tracking-[-0.05em]">{conversionRate}%</span>
+                  <span className="text-[11.5px] font-medium text-[var(--text-muted)]">Current conversion</span>
+                </div>
+                <div
+                  className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface-tertiary)]"
+                  role="progressbar"
+                  aria-label="Lead conversion"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.min(conversionRate, 100)}
+                >
+                  <div
+                    className="h-full rounded-full [background-image:var(--gradient-signal)] shadow-[0_0_16px_-3px_var(--brand-500)] transition-[width] duration-700 ease-[var(--ease-enter)]"
+                    style={{ width: `${Math.min(conversionRate, 100)}%` }}
+                  />
+                </div>
+
+                <div className="mt-4 grid gap-2 sm:grid-cols-3">
+                  {stageSignals.map((stage) => (
+                    <div key={stage.key} className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-3 py-2.5">
+                      <StageMeter
+                        label={stage.label}
+                        value={loading ? "—" : stage.value}
+                        percent={stage.pct}
+                        color={stage.color}
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Chip variant="brand" size="sm">{totalLeads} total leads</Chip>
+                  <Chip variant="neutral" size="sm">{mappedTasksCount} mapped today</Chip>
+                </div>
+              </div>
+              <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-secondary)] p-4">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-0 h-px [background:var(--gradient-hairline)]" />
+                <p className="section-kicker">Focus</p>
+                <p className="mt-2 text-[13px] font-medium text-[var(--text-primary)]">{conversionRate >= 50 ? "Protect conversion quality" : "Increase stage movement"}</p>
+                <p className="mt-1 text-[11.5px] leading-5 text-[var(--text-muted)]">{conversionRate >= 50 ? "Keep next actions current and clear blockers quickly." : "Prioritise contacted and interested leads with overdue follow-ups."}</p>
               </div>
             </div>
           </Card>
@@ -263,32 +317,42 @@ export default function HomePage() {
       }
       contextPanel={
         <>
-          <Card>
-            <CardHeader><div><CardTitle>Quick actions</CardTitle><p className="mt-1 text-[11px] text-[var(--text-muted)]">Jump into the highest-frequency workflows.</p></div></CardHeader>
-            <div className="space-y-2">
-              <Link href="/my-day" className="group flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3 transition hover:border-[var(--brand-200)] hover:bg-[var(--brand-50)]">
-                <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-[var(--brand-50)] text-[var(--brand-700)]"><ListTodo size={16} /></span><span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-[var(--text-primary)]">Review My Day</span><span className="block text-[10px] text-[var(--text-muted)]">Tasks and field targets</span></span><ArrowRight size={15} className="text-[var(--text-disabled)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand-600)]" />
+          <Card className="p-0">
+            <CardHeader className="mb-0 border-b border-[var(--border-subtle)] px-4 py-3.5">
+              <div>
+                <CardTitle>Quick actions</CardTitle>
+                <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">High-frequency workflows.</p>
+              </div>
+            </CardHeader>
+            <div className="divide-y divide-[var(--border-subtle)] p-1.5">
+              <Link href="/my-day" className="quick-action group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2.5 transition-colors hover:bg-[var(--surface-hover)]">
+                <span className="quick-icon grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-[var(--brand-50)] text-[var(--brand-700)]" aria-hidden="true"><ListTodo size={15} /></span><span className="min-w-0 flex-1"><span className="block text-[12.5px] font-medium text-[var(--text-primary)]">Review My Day</span><span className="block text-[10.5px] text-[var(--text-muted)]">Tasks and field targets</span></span><ArrowRight size={14} className="quick-arrow shrink-0 text-[var(--text-disabled)]" aria-hidden="true" />
               </Link>
-              <Link href="/call-logs" className="group flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3 transition hover:border-[var(--brand-200)] hover:bg-[var(--brand-50)]">
-                <span className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-[var(--status-warning-soft)] text-[var(--status-warning)]"><PhoneCall size={16} /></span><span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-[var(--text-primary)]">Log a call</span><span className="block text-[10px] text-[var(--text-muted)]">Outcome and next follow-up</span></span><ArrowRight size={15} className="text-[var(--text-disabled)] transition group-hover:translate-x-0.5 group-hover:text-[var(--brand-600)]" />
+              <Link href="/call-logs" className="quick-action group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2.5 transition-colors hover:bg-[var(--surface-hover)]">
+                <span className="quick-icon grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-[var(--status-warning-soft)] text-[var(--status-warning)]" aria-hidden="true"><PhoneCall size={15} /></span><span className="min-w-0 flex-1"><span className="block text-[12.5px] font-medium text-[var(--text-primary)]">Log a call</span><span className="block text-[10.5px] text-[var(--text-muted)]">Outcome and next follow-up</span></span><ArrowRight size={14} className="quick-arrow shrink-0 text-[var(--text-disabled)]" aria-hidden="true" />
               </Link>
-              {hasSupport && <Link href="/mappings" className="group flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3 transition hover:border-[var(--brand-200)] hover:bg-[var(--brand-50)]"><span className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-[var(--status-info-soft)] text-[var(--status-info)]"><Link2 size={16} /></span><span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-[var(--text-primary)]">Create mapping</span><span className="block text-[10px] text-[var(--text-muted)]">Distributor and retailer link</span></span><ArrowRight size={15} className="text-[var(--text-disabled)]" /></Link>}
-              {isAdmin && <Link href="/manager/tasks" className="group flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3 transition hover:border-[var(--brand-200)] hover:bg-[var(--brand-50)]"><span className="grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-[var(--status-pending-soft)] text-[var(--status-pending)]"><UserPlus size={16} /></span><span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-[var(--text-primary)]">Allocate tasks</span><span className="block text-[10px] text-[var(--text-muted)]">Assign team execution</span></span><ArrowRight size={15} className="text-[var(--text-disabled)]" /></Link>}
+              {hasSupport && <Link href="/mappings" className="quick-action group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2.5 transition-colors hover:bg-[var(--surface-hover)]"><span className="quick-icon grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-[var(--status-info-soft)] text-[var(--status-info)]" aria-hidden="true"><Link2 size={15} /></span><span className="min-w-0 flex-1"><span className="block text-[12.5px] font-medium text-[var(--text-primary)]">Create mapping</span><span className="block text-[10.5px] text-[var(--text-muted)]">Distributor and retailer link</span></span><ArrowRight size={14} className="quick-arrow shrink-0 text-[var(--text-disabled)]" aria-hidden="true" /></Link>}
+              {isAdmin && <Link href="/manager/tasks" className="quick-action group flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2.5 transition-colors hover:bg-[var(--surface-hover)]"><span className="quick-icon grid h-7 w-7 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-[var(--status-pending-soft)] text-[var(--status-pending)]" aria-hidden="true"><UserPlus size={15} /></span><span className="min-w-0 flex-1"><span className="block text-[12.5px] font-medium text-[var(--text-primary)]">Allocate tasks</span><span className="block text-[10.5px] text-[var(--text-muted)]">Assign team execution</span></span><ArrowRight size={14} className="quick-arrow shrink-0 text-[var(--text-disabled)]" aria-hidden="true" /></Link>}
             </div>
           </Card>
 
           <Card variant="muted">
-            <CardHeader><div><CardTitle>Today&apos;s focus</CardTitle><p className="mt-1 text-[11px] text-[var(--text-muted)]">A concise operating checklist.</p></div></CardHeader>
-            <div className="space-y-3">
+            <CardHeader className="mb-0">
+              <div>
+                <CardTitle>Today’s focus</CardTitle>
+                <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">Operating checklist.</p>
+              </div>
+            </CardHeader>
+            <div className="mt-4 space-y-2.5">
               {[
                 { label: "Review pending tasks", value: "My Day", done: false },
                 { label: "Resolve client blockers", value: `${pendingQueries} open`, done: pendingQueries === 0 },
                 { label: "Keep mapping queue current", value: `${mappedTasksCount} done`, done: mappedTasksCount > 0 },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-3">
-                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${item.done ? "bg-[var(--status-success-soft)] text-[var(--status-success)]" : "border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-disabled)]"}`}><CheckCircle2 size={13} /></span>
-                  <span className="min-w-0 flex-1 text-[11px] font-medium text-[var(--text-secondary)]">{item.label}</span>
-                  <span className="text-[10px] font-semibold text-[var(--text-muted)]">{item.value}</span>
+                <div key={item.label} className="flex items-center gap-2.5">
+                  <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full ${item.done ? "text-[var(--status-success)]" : "text-[var(--text-disabled)]"}`}><CheckCircle2 size={14} aria-hidden="true" /></span>
+                  <span className="min-w-0 flex-1 text-[11.5px] font-medium text-[var(--text-secondary)]">{item.label}</span>
+                  <span className="text-[10.5px] font-medium tabular-nums text-[var(--text-muted)]">{item.value}</span>
                 </div>
               ))}
             </div>

@@ -119,20 +119,24 @@ export default function AdminPage() {
 
   const loadAdminData = async () => {
     try {
-      const allUsers = await db.users.toArray();
+      const [allUsers, allCaps, tmpl] = await Promise.all([
+        db.users.toArray(),
+        db.user_capabilities.toArray(),
+        db.task_templates.toArray(),
+      ]);
       setUsersList(allUsers);
-
-      const allCaps = await db.user_capabilities.toArray();
-      const mapping: Record<string, string[]> = {};
-      allUsers.forEach((u) => {
-        mapping[u.user_id] = allCaps
-          .filter((c) => c.user_id === u.user_id)
-          .map((c) => c.capability_code);
-      });
-      setUserCapsMap(mapping);
-
-      const tmpl = await db.task_templates.toArray();
       setTemplates(tmpl);
+
+      // Single grouping pass instead of O(users × capabilities) filtering.
+      const capsByUser: Record<string, string[]> = {};
+      for (const cap of allCaps) {
+        (capsByUser[cap.user_id] ??= []).push(cap.capability_code);
+      }
+      const mapping: Record<string, string[]> = {};
+      for (const user of allUsers) {
+        mapping[user.user_id] = capsByUser[user.user_id] ?? [];
+      }
+      setUserCapsMap(mapping);
     } catch (err) {
       console.error("Failed to load admin workspace data", err);
     }
